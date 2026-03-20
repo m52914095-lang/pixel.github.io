@@ -1,0 +1,316 @@
+name: Detective Conan - Auto Downloader
+
+on:
+  schedule:
+    - cron: '0 13 * * 6'
+
+  workflow_dispatch:
+    inputs:
+      # Original inputs
+      magnet_links:
+        description: |
+          [MAGNETS] Video magnets. One per line.
+          Leave blank to use Nyaa search.
+        required: false
+        default: ''
+
+      subtitle_magnet_links:
+        description: |
+          [SUBTITLES] Subtitle magnets. One per line.
+          Use this for separate subtitle torrents.
+        required: false
+        default: ''
+
+      select_files:
+        description: |
+          [MAGNETS] Optional aria2 select-file list for video torrents.
+          Examples: 1,3,5 or 1-4.
+        required: false
+        default: ''
+
+      subtitle_select_files:
+        description: |
+          [SUBTITLES] Optional aria2 select-file list for subtitle torrents.
+          Examples: 1,3,5 or 1-4.
+        required: false
+        default: ''
+
+      episode_override:
+        description: |
+          [EPISODES] Specific episode or range.
+          Examples: 1194 or 1194-1196 or 1194,1196.
+        required: false
+        default: ''
+
+      nyaa_uploader_url:
+        description: |
+          [EPISODES] Optional Nyaa uploader page URL.
+          Example: https://nyaa.si/user/Erai-raws
+        required: false
+        default: ''
+
+      custom_search_query:
+        description: |
+          [EPISODES] Optional custom Nyaa search query.
+        required: false
+        default: ''
+
+      ep_hs_title:
+        description: |
+          [EPISODES] Hard-sub DoodStream title template.
+          Use {ep} as the episode placeholder.
+        required: false
+        default: 'Detective Conan - {ep} HS'
+
+      ep_ss_title:
+        description: |
+          [EPISODES] Soft-sub DoodStream title template.
+          Use {ep} as the episode placeholder.
+        required: false
+        default: 'Detective Conan - {ep} SS'
+
+      movie_mode:
+        description: |
+          [MOVIES] Force all files to be treated as movies.
+          Set to 1 only when needed.
+        required: false
+        default: '0'
+
+      movie_hs_title:
+        description: |
+          [MOVIES] Hard-sub DoodStream title template.
+          Use {num} as the movie placeholder.
+        required: false
+        default: 'Detective Conan Movie - {num} HS'
+
+      movie_ss_title:
+        description: |
+          [MOVIES] Soft-sub DoodStream title template.
+          Use {num} as the movie placeholder.
+        required: false
+        default: 'Detective Conan Movie - {num} SS'
+
+      # NEW: Personal Torrent/Subtitle File Support
+      local_torrent_url:
+        description: |
+          [LOCAL] URL to download a personal .torrent file.
+          Supports direct HTTP/HTTPS links to torrent files.
+        required: false
+        default: ''
+
+      local_subtitle_url:
+        description: |
+          [LOCAL] URL to download subtitle file(s).
+          Supports direct HTTP/HTTPS links to .srt/.ass files.
+          Separate multiple URLs with commas.
+        required: false
+        default: ''
+
+      local_video_url:
+        description: |
+          [LOCAL] URL to download a video file directly.
+          Supports direct HTTP/HTTPS links to video files.
+        required: false
+        default: ''
+
+      force_movie_mode:
+        description: |
+          [LOCAL] Force movie mode for local file processing.
+          Set to 1 to treat files as movies instead of episodes.
+        required: false
+        default: '0'
+
+      # Personal file upload via repository (advanced)
+      process_personal_files:
+        description: |
+          [LOCAL] Process personal files from repository /personal-upload folder.
+          Set to 1 to enable. Place .torrent, video, or subtitle files in that folder.
+        required: false
+        default: '0'
+
+      # NEW: AI Bulk Search
+      ai_bulk_search:
+        description: |
+          [AI SEARCH] Enter an anime name to search all torrents for.
+          Searches Nyaa with multiple query variations and downloads ALL matches.
+          Use with episode_range to limit results.
+        required: false
+        default: ''
+
+      episode_range:
+        description: |
+          [AI SEARCH] Episode range for bulk search.
+          Examples: 1-100 or 1,5,10-15 or leave empty for all.
+        required: false
+        default: ''
+
+      quality_preference:
+        description: |
+          [AI SEARCH] Preferred video quality.
+          Options: 1080p, 720p, 480p, any
+        required: false
+        default: '1080p'
+
+      # NEW: Single Search
+      single_search:
+        description: |
+          [SINGLE SEARCH] Search for a single best torrent.
+          Enter anime name - downloads only the best matching result.
+        required: false
+        default: ''
+
+      # NEW: Auto Download Subtitles
+      auto_download_subs:
+        description: |
+          [SUBTITLES] Automatically search and download external subtitles.
+          Set to 0 to disable.
+        required: false
+        default: '1'
+
+      # NEW: Split Large Files
+      split_large_files:
+        description: |
+          [DOWNLOAD] Split files larger than split_size into parts.
+          Set to 0 to disable splitting.
+        required: false
+        default: '1'
+
+      large_file_split_size:
+        description: |
+          [DOWNLOAD] Size in GB to split large files.
+          Files larger than this will be split into parts.
+        required: false
+        default: '50'
+
+      max_file_size:
+        description: |
+          [DOWNLOAD] Maximum file size to process in GB.
+          Files larger than this will be skipped.
+          Set to 500 or higher for large batch downloads.
+        required: false
+        default: '500'
+
+env:
+  BASE_EPISODE: '1193'
+  BASE_DATE: '2026-03-14'
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Free disk space on runner
+        run: |
+          echo "Disk before cleanup"
+          df -h
+          sudo rm -rf /usr/share/dotnet || true
+          sudo rm -rf /opt/ghc || true
+          sudo rm -rf /usr/local/lib/android || true
+          sudo docker system prune -af || true
+          sudo apt-get clean || true
+          echo "Disk after cleanup"
+          df -h
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y aria2 ffmpeg unzip curl wget
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Download personal torrent file
+        if: github.event.inputs.local_torrent_url != ''
+        run: |
+          echo "Downloading personal torrent file..."
+          mkdir -p /tmp/downloads
+          wget -q -O /tmp/downloads/personal.torrent "${{ github.event.inputs.local_torrent_url }}"
+          echo "Torrent downloaded successfully"
+          ls -la /tmp/downloads/
+
+      - name: Download personal subtitle file(s)
+        if: github.event.inputs.local_subtitle_url != ''
+        run: |
+          echo "Downloading personal subtitle file(s)..."
+          mkdir -p /tmp/subtitles
+          IFS=',' read -ra URLS <<< "${{ github.event.inputs.local_subtitle_url }}"
+          for url in "${URLS[@]}"; do
+            url=$(echo "$url" | xargs)
+            if [ -n "$url" ]; then
+              echo "Downloading: $url"
+              wget -q -P /tmp/subtitles "$url"
+            fi
+          done
+          echo "Subtitle download complete"
+          ls -la /tmp/subtitles/
+
+      - name: Download personal video file
+        if: github.event.inputs.local_video_url != ''
+        run: |
+          echo "Downloading personal video file..."
+          mkdir -p /tmp/downloads
+          wget -q -P /tmp/downloads "${{ github.event.inputs.local_video_url }}"
+          echo "Video downloaded successfully"
+          ls -la /tmp/downloads/
+
+      - name: Create personal-upload directory structure
+        if: github.event.inputs.process_personal_files == '1'
+        run: |
+          mkdir -p personal-upload
+          ls -la personal-upload/
+
+      - name: Run Conan automation
+        run: python conan_automation_github.py
+        env:
+          DOODSTREAM_API_KEY: ${{ secrets.DOODSTREAM_API_KEY }}
+          HARD_SUB_FOLDER_ID: ${{ secrets.HARD_SUB_FOLDER_ID }}
+          SOFT_SUB_FOLDER_ID: ${{ secrets.SOFT_SUB_FOLDER_ID }}
+          STREAMP2P_API_KEY: ${{ secrets.STREAMP2P_API_KEY }}
+          STREAMP2P_PLAYER_URL: ${{ vars.STREAMP2P_PLAYER_URL || '' }}
+          HTML_FILE: index.html
+
+          # Original magnet inputs
+          MAGNET_LINKS: ${{ github.event.inputs.magnet_links || '' }}
+          SUBTITLE_MAGNET_LINKS: ${{ github.event.inputs.subtitle_magnet_links || '' }}
+          SELECT_FILES: ${{ github.event.inputs.select_files || '' }}
+          SUBTITLE_SELECT_FILES: ${{ github.event.inputs.subtitle_select_files || '' }}
+
+          # Original episode inputs
+          EPISODE_OVERRIDE: ${{ github.event.inputs.episode_override || '' }}
+          NYAA_UPLOADER_URL: ${{ github.event.inputs.nyaa_uploader_url || '' }}
+          CUSTOM_SEARCH: ${{ github.event.inputs.custom_search_query || '' }}
+          HS_TITLE_TPL: ${{ github.event.inputs.ep_hs_title || 'Detective Conan - {ep} HS' }}
+          SS_TITLE_TPL: ${{ github.event.inputs.ep_ss_title || 'Detective Conan - {ep} SS' }}
+
+          # Original movie inputs
+          MOVIE_MODE: ${{ github.event.inputs.movie_mode || '0' }}
+          MOVIE_HS_TITLE_TPL: ${{ github.event.inputs.movie_hs_title || 'Detective Conan Movie - {num} HS' }}
+          MOVIE_SS_TITLE_TPL: ${{ github.event.inputs.movie_ss_title || 'Detective Conan Movie - {num} SS' }}
+
+          # NEW: Personal file inputs
+          LOCAL_TORRENT_FILE: ${{ github.event.inputs.local_torrent_url != '' && '/tmp/downloads/personal.torrent' || '' }}
+          LOCAL_SUBTITLE_DIR: ${{ github.event.inputs.local_subtitle_url != '' && '/tmp/subtitles' || '' }}
+          LOCAL_VIDEO_DIR: ${{ github.event.inputs.local_video_url != '' && '/tmp/downloads' || '' }}
+          PROCESS_PERSONAL_FILES: ${{ github.event.inputs.process_personal_files || '0' }}
+          FORCE_MOVIE_MODE: ${{ github.event.inputs.force_movie_mode || '0' }}
+
+          # NEW: AI Bulk Search & Quality
+          AI_BULK_SEARCH: ${{ github.event.inputs.ai_bulk_search || '' }}
+          EPISODE_RANGE: ${{ github.event.inputs.episode_range || '' }}
+          QUALITY_PREFERENCE: ${{ github.event.inputs.quality_preference || '1080p' }}
+          SINGLE_SEARCH: ${{ github.event.inputs.single_search || '' }}
+          AUTO_DOWNLOAD_SUBS: ${{ github.event.inputs.auto_download_subs || '1' }}
+          SPLIT_LARGE_FILES: ${{ github.event.inputs.split_large_files || '1' }}
+          LARGE_FILE_SPLIT_SIZE: ${{ github.event.inputs.large_file_split_size || '50' }}
+          MAX_FILE_SIZE: ${{ github.event.inputs.max_file_size || '500' }}

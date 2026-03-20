@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detective Conan • Ultimate Studio</title>
+
+  <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJrEROmcr-EY4T9b4zfO-PZlb7ohkdxzJkqQ&s">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       THEME ENGINE
+       ========================= */
+    :root{
+      --primary:#ff3e3e;
+      --bg:#050505;
+      --card:#121212;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.65);
+      --accent:rgba(255,62,62,.20);
+      --glass:rgba(15,15,15,.92);
+      --shadow:0 20px 55px rgba(0,0,0,.85);
+      --ring:0 0 70px rgba(255,62,62,.25);
+      --glow:1;
+    }
+    [data-theme="light"]{--primary:#d32f2f;--bg:#f4f4f9;--card:#ffffff;--text:#161616;--muted:rgba(0,0,0,.65);--accent:rgba(211,47,47,.14);--glass:rgba(255,255,255,.9)}
+    [data-theme="emerald"]{--primary:#00ff88;--bg:#020a06;--card:#0a1410;--accent:rgba(0,255,136,.15);--glass:rgba(5,20,10,.92)}
+    [data-theme="oceanic"]{--primary:#3eadff;--bg:#02060a;--card:#0a1018;--accent:rgba(62,173,255,.15);--glass:rgba(5,10,20,.92)}
+    [data-theme="violet"]{--primary:#bf00ff;--bg:#0a020a;--card:#140a18;--accent:rgba(191,0,255,.15);--glass:rgba(15,5,20,.92)}
+    [data-theme="gold"]{--primary:#ffcc00;--bg:#0a0900;--card:#18160a;--accent:rgba(255,204,0,.15);--glass:rgba(20,18,5,.92)}
+    [data-theme="cyber"]{--primary:#00ffff;--bg:#000a0a;--card:#001818;--accent:rgba(0,255,255,.15);--glass:rgba(0,20,20,.92)}
+    [data-theme="crimson"]{--primary:#e74c3c;--bg:#1a0505;--card:#2d0a0a;--accent:rgba(231,76,60,.2);--glass:rgba(26,5,5,.92)}
+    [data-theme="stealth"]{--primary:#ffffff;--bg:#000000;--card:#080808;--accent:rgba(255,255,255,.1);--glass:rgba(0,0,0,.95)}
+    [data-theme="sunset"]{--primary:#ff6b35;--bg:#1a0a06;--card:#2d120c;--accent:rgba(255,107,53,.2);--glass:rgba(30,10,6,.92)}
+    [data-theme="cherry"]{--primary:#e84393;--bg:#18080e;--card:#2a0f18;--accent:rgba(232,67,147,.2);--glass:rgba(25,8,14,.92)}
+    [data-theme="mint"]{--primary:#00d9a5;--bg:#021a14;--card:#0a2420;--accent:rgba(0,217,165,.18);--glass:rgba(5,25,20,.92)}
+    [data-theme="rose"]{--primary:#e91e63;--bg:#1a050a;--card:#2d0a14;--accent:rgba(233,30,99,.2);--glass:rgba(28,6,14,.92)}
+    [data-theme="neon"]{--primary:#ff00ff;--bg:#0a050a;--card:#140a14;--accent:rgba(255,0,255,.2);--glass:rgba(18,5,18,.92)}
+    [data-theme="sakura"]{--primary:#ffb7c5;--bg:#1a0f12;--card:#2a1820;--accent:rgba(255,183,197,.25);--glass:rgba(28,15,20,.92)}
+
+    [data-theme="ice"]{--primary:#8be9fd;--bg:#020910;--card:#061421;--accent:rgba(139,233,253,.18);--glass:rgba(6,20,33,.92)}
+    [data-theme="matrix"]{--primary:#00ff41;--bg:#000800;--card:#001200;--accent:rgba(0,255,65,.15);--glass:rgba(0,12,0,.92)}
+    [data-theme="lava"]{--primary:#ff3d00;--bg:#120300;--card:#220700;--accent:rgba(255,61,0,.2);--glass:rgba(18,3,0,.92)}
+    [data-theme="noir"]{--primary:#dcdcdc;--bg:#050505;--card:#0d0d0d;--accent:rgba(220,220,220,.12);--glass:rgba(5,5,5,.95)}
+    [data-theme="royal"]{--primary:#5b7cfa;--bg:#040610;--card:#0b1025;--accent:rgba(91,124,250,.18);--glass:rgba(5,8,20,.92)}
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .3s}
+    a{color:inherit}
+    .hidden{display:none!important}
+    .container{max-width:1600px;margin:0 auto;padding:24px 20px 60px;min-height:70vh}
+
+    ::-webkit-scrollbar{width:8px}
+    ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
+
+    /* =========================
+       BUTTONS
+       ========================= */
+    .btn{padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer;font-weight:800;transition:.2s;display:flex;align-items:center;gap:8px;font-size:.85rem}
+    .btn:hover{background:var(--accent);border-color:var(--primary);transform:translateY(-1px)}
+    .btn.active{background:var(--primary);color:#000;border-color:transparent;box-shadow:0 0 15px var(--accent)}
+    .btn.ghost{background:transparent;border-color:transparent}
+    .btn.ghost:hover{background:rgba(255,255,255,.1)}
+    .btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none;transform:none}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--accent);font-weight:800;font-size:.75rem;color:var(--muted)}
+
+    /* =========================
+       MODALS
+       ========================= */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px}
+    .modal.active{display:flex}
+    .modal-card{width:min(520px,92%);background:var(--card);border:1px solid var(--primary);border-radius:20px;padding:26px;box-shadow:var(--shadow);text-align:left;position:relative}
+    .modal-input{width:100%;padding:14px;margin:12px 0;border-radius:12px;border:1px solid var(--accent);background:rgba(0,0,0,.25);color:var(--text);outline:none;font-size:1rem}
+    .modal-input:focus{border-color:var(--primary)}
+    .modal-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .modal-title h2{margin:0;color:var(--primary)}
+    .modal-close{border:none;background:transparent;color:var(--muted);font-size:1.1rem;cursor:pointer}
+
+    /* =========================
+       NAV
+       ========================= */
+    .topbar{position:fixed;top:0;left:0;right:0;padding:14px 26px;display:flex;justify-content:space-between;align-items:center;z-index:5000;transition:.3s}
+    .topbar.scrolled{background:var(--glass);border-bottom:1px solid var(--accent);backdrop-filter:blur(15px);padding:10px 26px}
+    .brand{font-weight:1000;letter-spacing:1.3px;color:var(--primary);user-select:none}
+    .nav-left{display:flex;gap:10px;align-items:center}
+    .nav-right{display:flex;gap:10px;align-items:center}
+
+    /* =========================
+       HERO + VIEWS
+       ========================= */
+    #hero{
+      height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:
+        radial-gradient(circle at 60% 30%, rgba(255,62,62,.18), transparent 45%),
+        radial-gradient(circle at 30% 70%, rgba(255,255,255,.06), transparent 50%),
+        radial-gradient(circle at center, rgba(0,0,0,.22), var(--bg)),
+        url('https://image.api.playstation.com/vulcan/ap/rnd/202209/2706/7H65C3y5i3qI6Uv0uXfFk2F1.jpg?w=1920');
+      background-size:cover;background-position:center;
+      transition:.55s cubic-bezier(.16,1,.3,1);
+    }
+    #hero.min{
+      height:92px;background:var(--bg);position:sticky;top:0;z-index:2000;flex-direction:row;
+      padding:0 28px;justify-content:flex-start;border-bottom:1px solid var(--accent)
+    }
+    .logo{width:380px;max-width:85%;filter:drop-shadow(0 0 30px rgba(0,0,0,.6));cursor:pointer;transition:.55s}
+    #hero.min .logo{width:120px;margin-right:26px;filter:none}
+    .nav-logo img{height:30px;width:auto;display:block;transition:.25s;filter:drop-shadow(0 0 5px rgba(255,255,255,0.1))}
+    .nav-logo:hover img{transform:scale(1.08);filter:drop-shadow(0 0 10px var(--primary))}
+    .search-wrap{width:100%;max-width:760px;margin-top:34px;position:relative;transition:.55s}
+    #hero.min .search-wrap{margin-top:0;max-width:520px}
+    .search-input{
+      width:100%;padding:18px 22px;border-radius:999px;border:2px solid var(--accent);
+      background:var(--glass);color:var(--text);font-size:1.05rem;outline:none;
+      backdrop-filter:blur(15px);transition:.25s;box-shadow:0 10px 40px rgba(0,0,0,.3)
+    }
+    .search-input:focus{border-color:var(--primary);box-shadow:0 0 30px var(--accent)}
+    .search-hint{position:absolute;left:18px;bottom:-26px;font-size:.82rem;color:var(--muted)}
+    .view{padding-top:110px}
+    #view-home{padding-top:0}
+    #view-search .container{padding-top:16px}
+    .page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 16px}
+    .page-title h1{margin:0;font-size:1.35rem}
+    .page-title p{margin:0;color:var(--muted);font-weight:600;font-size:.9rem}
+
+    /* =========================
+       CARDS / GRID
+       ========================= */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+    .ep-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+    @media(max-width:900px){.ep-grid{grid-template-columns:repeat(5,1fr)}}
+    .ep-tile{
+      aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:var(--card);border-radius:14px;border:1px solid var(--accent);cursor:pointer;
+      transition:.2s;padding:8px;min-height:0
+    }
+    .ep-tile:hover{border-color:var(--primary);transform:scale(1.03);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+    .ep-tile-num{font-weight:1000;font-size:1.1rem;color:var(--primary)}
+    .ep-tile-title{font-size:.7rem;color:var(--muted);text-align:center;line-height:1.2;margin-top:4px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
+    .card{
+      background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--accent);
+      cursor:pointer;transition:.28s;position:relative;min-height:380px
+    }
+    .card:hover{transform:translateY(-7px);border-color:var(--primary);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+    .card:hover .card-img{transform:scale(1.05);filter:saturate(1.05) contrast(1.03)}
+    .card:active{transform:translateY(-3px) scale(.99)}
+    .card-img{width:100%;height:340px;object-fit:cover;display:block;background:#000;transition:transform .35s ease, filter .35s ease;will-change:transform}
+    .card-meta{padding:14px 14px 16px}
+    .card-title{font-weight:1000;line-height:1.1}
+    .card-sub{margin-top:7px;color:var(--muted);font-weight:700;font-size:.82rem}
+    .card-tag{position:absolute;top:12px;right:12px;background:var(--primary);color:#000;padding:5px 10px;border-radius:10px;font-size:.72rem;font-weight:1000;letter-spacing:.2px}
+    .card-tag.alt{right:auto;left:12px;background:rgba(0,0,0,.55);color:var(--text);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+    .skeleton{background:linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.4s infinite}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    /* =========================
+       PLAYER
+       ========================= */
+    .player-ui{display:grid;grid-template-columns:1fr 360px;gap:22px;animation:slideUp .45s ease-out}
+    @media(max-width:1000px){.player-ui{grid-template-columns:1fr}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .video-shell{
+      position:relative;padding-top:56.25%;background:#000;border-radius:18px;overflow:hidden;border:1px solid var(--accent);
+      box-shadow:var(--shadow);
+    }
+    .video-shell.glow{
+      box-shadow:
+        var(--shadow),
+        0 0 calc(45px * var(--glow)) var(--primary),
+        0 0 calc(90px * var(--glow)) rgba(255,62,62,.28),
+        0 0 calc(150px * var(--glow)) rgba(255,62,62,.14),
+        inset 0 0 70px rgba(255,62,62,.08);
+    }
+    .video-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+    .coming-soon-overlay{
+      position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.95));color:var(--muted);
+      font-weight:1000;font-size:1.4rem;letter-spacing:.1em;
+    }
+    .coming-soon-overlay.hidden{display:none}
+    .controls{
+      margin-top:16px;padding:18px;background:var(--card);border-radius:16px;border:1px solid var(--accent);
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px
+    }
+    .controls h2{margin:0;font-size:1.12rem}
+    .controls .left{display:flex;flex-direction:column;gap:8px}
+    .controls .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .source-list{display:flex;gap:10px;flex-wrap:wrap}
+
+    .sidebar{
+      background:var(--card);border-radius:18px;border:1px solid var(--accent);height:680px;display:flex;flex-direction:column;overflow:hidden
+    }
+    .sidebar-head{padding:16px;border-bottom:1px solid var(--accent);background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px}
+    .sidebar-head .row{display:flex;gap:10px;align-items:center}
+    .sidebar-head input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:rgba(0,0,0,.22);color:var(--text);outline:none;font-weight:800}
+    .sidebar-head input:focus{border-color:var(--primary)}
+    .sidebar-head select{
+      width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:rgba(0,0,0,.22);color:var(--text);outline:none;font-weight:900
+    }
+    .ep-list{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .info-poster{width:100%;border-radius:16px;border:1px solid var(--accent);object-fit:cover;aspect-ratio:2/3;max-height:460px}
+    .info-title{font-weight:1000;font-size:1.05rem;line-height:1.25}
+    .info-meta{color:var(--muted);font-weight:800;font-size:.86rem}
+    .info-desc{color:rgba(255,255,255,.88);font-weight:650;font-size:.9rem;line-height:1.55}
+    .info-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .ep-item{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;
+      background:rgba(255,255,255,.04);border:1px solid transparent;cursor:pointer;transition:.18s
+    }
+    .ep-item:hover{background:var(--accent);border-color:var(--primary)}
+    .ep-item.active{background:var(--primary);color:#000;border-color:transparent}
+    .ep-left{display:flex;gap:10px;align-items:flex-start}
+    .ep-num{min-width:46px;font-weight:1000}
+    .ep-title{font-weight:900;line-height:1.15}
+    .ep-sub{font-weight:800;color:rgba(255,255,255,.65);font-size:.78rem;margin-top:2px}
+    .ep-item.active .ep-sub{color:rgba(0,0,0,.65)}
+    .tiny{font-size:.82rem;color:var(--muted);font-weight:700}
+
+    /* =========================
+       SETTINGS PANEL
+       ========================= */
+    #settings-panel{position:fixed;top:0;right:-340px;width:320px;height:100%;background:var(--card);z-index:9000;padding:22px;border-left:1px solid var(--primary);transition:.35s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.5)}
+    #settings-panel.open{right:0}
+    #overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:8999;display:none;backdrop-filter:blur(5px)}
+    #overlay.active{display:block}
+    .settings-title{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--accent);padding-bottom:14px}
+    .settings-title h2{margin:0}
+    .settings-block{margin-top:16px}
+    .settings-block label{display:block;font-weight:1000;color:var(--primary);margin-bottom:8px}
+    .settings-block select,.settings-block input[type="range"]{
+      width:100%;
+    }
+    .range-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .range-row .val{font-weight:1000;color:var(--muted);font-size:.85rem}
+
+    /* =========================
+       TOAST
+       ========================= */
+    #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.12);padding:10px 14px;border-radius:14px;backdrop-filter:blur(10px);z-index:12000;display:none;gap:10px;align-items:center}
+    #toast.show{display:flex}
+    #toast b{color:var(--primary)}
+  
+    /* =========================
+       WATCH: EPISODE SELECTOR GRID (5×20)
+       ========================= */
+    .ep-mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+    .ep-mini-btn{
+      background:rgba(0,0,0,.22);border:1px solid var(--accent);color:var(--text);
+      border-radius:12px;padding:10px 0;font-weight:1000;cursor:pointer;transition:.15s;user-select:none
+    }
+    .ep-mini-btn:hover{border-color:var(--primary);box-shadow:0 0 18px var(--accent);transform:translateY(-1px)}
+    .ep-mini-btn.active{background:var(--primary);color:#000;border-color:var(--primary)}
+
+    /* =========================
+       THEATER / FOCUS MODE (★)
+       ========================= */
+    .theater-ambient{
+      position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;z-index:2;
+      background:radial-gradient(circle at 50% 40%,
+        rgba(var(--theater-glow-rgb,255,0,255), calc(0.75 * var(--theater-glow-strength,0.65))) 0%,
+        rgba(var(--theater-glow-rgb,255,0,255), calc(0.25 * var(--theater-glow-strength,0.65))) 35%,
+        rgba(0,0,0,0) 72%);
+      filter:blur(0px);
+    }
+    body.theater .theater-ambient{opacity:1;}
+    body.theater #epSidebar, body.theater #infoSidebar{display:none !important;}
+    body.theater .player-ui{grid-template-columns:1fr !important;justify-items:center;position:relative;z-index:10;}
+    body.theater .main-col{width:min(66vw, 1200px);}
+    body.theater .controls{width:100%;}
+    body.theater .video-shell{border-radius:22px;}
+
+</style>
+</head>
+<body>
+
+  <!-- Security Notice -->
+  <div class="modal active" id="adModal" aria-hidden="false">
+    <div class="modal-card">
+      <div class="modal-title">
+        <h2>⚠️ Security Notice</h2>
+      </div>
+      <p style="margin:10px 0 0;color:var(--muted);font-weight:700">
+        This site links to external video providers that may contain pop-ups.
+      </p>
+      <p style="margin:10px 0 0;font-weight:900;color:var(--text)">
+        Recommended: use an Ad-Blocker (uBlock Origin).
+      </p>
+      <p style="margin:8px 0 0;font-size:.82rem;opacity:.75">
+        We are not liable for external content.
+      </p>
+      <button class="btn active" style="width:100%;justify-content:center;margin-top:18px" onclick="closeModal('adModal')">
+        I Understand • Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal" id="passModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-title">
+        <h2>🔒 Classified Access</h2>
+        <button class="modal-close" onclick="closeModal('passModal')">✕</button>
+      </div>
+      <p style="margin:10px 0 0;color:var(--muted);font-weight:700">
+        Enter the Agency password to unlock the player.
+      </p>
+      <input type="password" id="sitePass" class="modal-input" placeholder="Password..." autocomplete="off">
+      <button class="btn active" style="width:100%;justify-content:center" onclick="checkPass()">Unlock</button>
+      <p class="tiny" style="margin:10px 0 0">Tip: password is case-sensitive.</p>
+    </div>
+  </div>
+
+  <!-- "No Link" Modal -->
+  <div class="modal" id="noLinkModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-title">
+        <h2>🚫 No video link yet</h2>
+        <button class="modal-close" onclick="closeModal('noLinkModal')">✕</button>
+      </div>
+      <p style="margin:10px 0 0;color:var(--muted);font-weight:700">
+        This item is in your library, but you haven’t added a playable video link for it yet.
+      </p>
+      <p style="margin:10px 0 0;color:var(--muted);font-weight:700">
+        If you send me the embed links, I can wire them in.
+      </p>
+      <button class="btn active" style="width:100%;justify-content:center;margin-top:14px" onclick="closeModal('noLinkModal')">Got it</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"><b>CONAN</b><span id="toastMsg">Ready.</span></div>
+
+  <!-- Nav -->
+  <nav class="topbar" id="navbar">
+    <div class="nav-left">
+      <a href="#/" class="nav-logo" onclick="event.preventDefault();router.go('/')" title="Home" aria-label="Home">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Detective_conan_logo_internazionale.png" alt="Detective Conan">
+      </a>
+      <button class="btn ghost" onclick="router.go('/search')">Search</button>
+      <button class="btn ghost" onclick="toggleSettings()">Settings</button>
+    </div>
+    <div class="brand">CONAN STUDIO</div>
+    <div class="nav-right">
+      <span class="chip" id="dataStatus">Loading data…</span>
+    </div>
+  </nav>
+
+  <!-- Settings Sidebar -->
+  <div id="overlay" onclick="toggleSettings()"></div>
+  <aside id="settings-panel">
+    <div class="settings-title">
+      <h2 style="margin:0">Settings</h2>
+      <button class="btn ghost" onclick="toggleSettings()">Close</button>
+    </div>
+
+    <div class="settings-block">
+      <label>Theme</label>
+      <select class="modal-input" onchange="setTheme(this.value)" style="margin:0">
+        <option value="midnight">Midnight (Default)</option>
+        <option value="light">Light Mode</option>
+        <option value="emerald">Emerald</option>
+        <option value="oceanic">Oceanic</option>
+        <option value="violet">Violet</option>
+        <option value="gold">Gold</option>
+        <option value="cyber">Cyberpunk</option>
+        <option value="crimson">Crimson</option>
+        <option value="stealth">Stealth</option>
+        <option value="sunset">Sunset</option>
+        <option value="cherry">Cherry</option>
+        <option value="mint">Mint</option>
+        <option value="rose">Rose</option>
+        <option value="neon">Neon</option>
+        <option value="sakura">Sakura</option>
+        <option value="ice">Ice</option>
+        <option value="matrix">Matrix</option>
+        <option value="lava">Lava</option>
+        <option value="noir">Noir</option>
+        <option value="royal">Royal</option>
+      </select>
+    </div>
+
+    <div class="settings-block">
+      <label>Default Watch Mode</label>
+      <select class="modal-input" onchange="savePref(this.value)" style="margin:0" id="prefSel">
+        <option value="hard">Hardsub</option>
+        <option value="soft">Softsub</option>
+        <option value="dub">Dubbed</option>
+      </select>
+      <p class="tiny" style="margin:10px 0 0">Used when you open an episode.</p>
+    </div>
+
+    <div class="settings-block">
+      <label>Player Glow</label>
+      <div class="range-row">
+        <input type="range" min="0" max="100" value="70" oninput="setGlow(this.value)" id="glowRange">
+        <span class="val" id="glowVal">70%</span>
+      </div>
+      <p class="tiny" style="margin:10px 0 0">Ambient lighting around the player.</p>
+    </div>
+
+    <div class="settings-block">
+      <label>Episode Selector</label>
+      <select class="modal-input" onchange="setEpSelectorMode(this.value)" style="margin:0" id="epSelMode">
+        <option value="list">List (Default)</option>
+        <option value="grid100">Grid 1–100 (5×20)</option>
+      </select>
+      <p class="tiny" style="margin:10px 0 0">Changes how episodes appear on the Watch sidebar.</p>
+    </div>
+
+    <div class="settings-block">
+      <label>Focus Glow</label>
+      <div class="row" style="display:flex;gap:10px;align-items:center">
+        <input type="color" id="theaterGlowColor" value="#ff00ff"
+          onchange="setTheaterGlowColor(this.value)"
+          style="width:54px;height:42px;border-radius:12px;border:1px solid var(--accent);background:transparent;padding:0">
+        <div style="flex:1">
+          <div class="range-row">
+            <input type="range" min="0" max="100" value="65" oninput="setTheaterGlowStrength(this.value)" id="theaterGlowRange">
+            <span class="val" id="theaterGlowVal">65%</span>
+          </div>
+        </div>
+      </div>
+      <p class="tiny" style="margin:10px 0 0">Used for the ★ focus view.</p>
+    </div>
+
+    <div class="settings-block" style="margin-top:auto;padding-top:16px">
+      <button class="btn ghost" style="width:100%;color:var(--primary);border-color:var(--primary);justify-content:center"
+        onclick="localStorage.clear(); location.reload();">
+        Reset Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- HERO (always visible, becomes mini on search/watch) -->
+  <section id="hero">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Detective_conan_logo_internazionale.png" class="logo" onclick="router.go('/')">
+    <div class="search-wrap">
+      <input type="text" id="mainSearch" class="search-input" placeholder="Search Episodes, Movies, Specials, OVAs…" />
+      <div class="search-hint">Try: <b>movie 1</b>, <b>episode 25</b>, <b>special</b>, <b>ova</b>, <b>lupin</b>, <b>case closed</b></div>
+    </div>
+  </section>
+
+  <!-- HOME VIEW -->
+  <section class="view" id="view-home">
+    <main class="container">
+      <div class="page-title">
+        <div>
+          <h1>Your Library</h1>
+          <p>TV Episodes 1–1191 • Movies 1–28 • Specials 10 • OVAs 18 • Spin-offs 3. Search anything: Detective Conan / Meitantei Conan / Case Closed.</p>
+        </div>
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="router.go('/search?q=movie')">Browse Movies</button>
+          <button class="btn" onclick="playRandom()">Random Episode</button>
+          <button class="btn active" onclick="router.go('/watch/ep/1')">Start Episode 1</button>
+        </div>
+      </div>
+
+      <div class="grid" id="homeGrid"></div>
+    </main>
+  </section>
+
+  <!-- SEARCH VIEW -->
+  <section class="view hidden" id="view-search">
+    <main class="container">
+      <div class="page-title">
+        <div>
+          <h1>Search</h1>
+          <p id="searchSub">Type anything — aliases are supported.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input id="searchInput" class="modal-input" placeholder="Search…" style="margin:0;max-width:520px">
+          <button class="btn active" onclick="runSearch()">Search</button>
+        </div>
+      </div>
+
+      <div class="grid" id="resultsGrid"></div>
+    </main>
+  </section>
+
+  <!-- WATCH VIEW -->
+  <section class="view hidden" id="view-watch">
+    <main class="container">
+      <div class="player-ui">
+        <!-- Main -->
+        <div class="main-col">
+          <div class="video-shell glow" id="videoShell">
+            <iframe id="mainPlayer" src="" allowfullscreen></iframe>
+            <div class="coming-soon-overlay hidden" id="comingSoonOverlay">Coming Soon</div>
+          </div>
+
+          <div class="controls">
+            <div class="left">
+              <h2 id="nowPlayingTitle">Select Content</h2>
+              <div class="row">
+                <select id="versionSel" onchange="changeVersion(this.value)"
+                  style="background:rgba(0,0,0,.22);color:var(--text);border:1px solid var(--accent);padding:8px 10px;border-radius:12px;font-weight:1000">
+                  <option value="original">Original</option>
+                  <option value="remastered">Remastered</option>
+                </select>
+                <button class="btn ghost" id="theaterBtn" onclick="toggleTheater()" aria-label="Focus">★</button>
+                <span class="chip" id="nowPlayingMeta">—</span>
+              </div>
+            </div>
+            <div class="source-list" id="sourceBtns"></div>
+          </div>
+
+          <div style="margin-top:12px" class="tiny" id="watchNotes"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="epSidebar">
+          <div class="sidebar-head">
+            <div style="font-weight:1000">EPISODES 1–1191</div>
+            <div class="row">
+              <input id="epFilter" placeholder="Filter by name or number…" oninput="renderEpisodeList()">
+            </div>
+            <select id="epJump" onchange="loadEpisode(parseInt(this.value))"></select>
+          </div>
+          <div class="ep-list" id="epList"></div>
+        </aside>
+      
+
+        <aside class="sidebar hidden" id="infoSidebar">
+          <div class="sidebar-head">
+            <div style="font-weight:1000" id="infoHeadTitle">INFO</div>
+          </div>
+          <div class="ep-list" id="infoBody" style="gap:12px"></div>
+        </aside>
+</div>
+    </main>
+  </section>
+
+  <div id="theaterAmbient" class="theater-ambient" aria-hidden="true"></div>
+
+  <script>
+    /* =========================
+       DATA
+       ========================= */
+
+    // MOVIES (28)
+    const MOVIES = [
+      { id:1,  title:"The Time-Bombed Skyscraper", wiki:"Case_Closed:_The_Time-Bombed_Skyscraper", released:"1997-04-19", runtime:95,  url:"https://myvidplay.com/e/qs32nyjnkaby" },
+      { id:2,  title:"The Fourteenth Target",      wiki:"Case_Closed:_The_Fourteenth_Target",     released:"1998-04-18", runtime:100, url:"https://myvidplay.com/e/oohqcm3epch8" },
+      { id:3,  title:"The Last Wizard of the Century", wiki:"Case_Closed:_The_Last_Wizard_of_the_Century", released:"1999-04-17", runtime:100, url:"https://myvidplay.com/e/htcs13mbxylg" },
+      { id:4,  title:"Captured in Her Eyes",       wiki:"Case_Closed:_Captured_in_Her_Eyes",      released:"2000-04-22", runtime:100, url:"https://myvidplay.com/e/kxk07ufep27a" },
+      { id:5,  title:"Countdown to Heaven",        wiki:"Case_Closed:_Countdown_to_Heaven",       released:"2001-04-21", runtime:100, url:"https://myvidplay.com/e/j0lx010nkaay" },
+      { id:6,  title:"The Phantom of Baker Street",wiki:"Case_Closed:_The_Phantom_of_Baker_Street",released:"2002-04-20", runtime:108, url:"https://myvidplay.com/e/tbkx4qesq3cg" },
+      { id:7,  title:"Crossroad in the Ancient Capital", wiki:"Case_Closed:_Crossroad_in_the_Ancient_Capital", released:"2003-04-19", runtime:108, url:"" },
+      { id:8,  title:"Magician of the Silver Sky", wiki:"Case_Closed:_Magician_of_the_Silver_Sky", released:"2004-04-17", runtime:109, url:"" },
+      { id:9,  title:"Strategy Above the Depths",  wiki:"Case_Closed:_Strategy_Above_the_Depths", released:"2005-04-09", runtime:108, url:"" },
+      { id:10, title:"The Private Eyes' Requiem",   wiki:"Case_Closed:_The_Private_Eyes%27_Requiem", released:"2006-04-15", runtime:111, url:"" },
+      { id:11, title:"Jolly Roger in the Deep Azure", wiki:"Case_Closed:_Jolly_Roger_in_the_Deep_Azure", released:"2007-04-21", runtime:107, url:"" },
+      { id:12, title:"Full Score of Fear",         wiki:"Case_Closed:_Full_Score_of_Fear",        released:"2008-04-19", runtime:116, url:"" },
+      { id:13, title:"The Raven Chaser",           wiki:"Case_Closed:_The_Raven_Chaser",          released:"2009-04-18", runtime:112, url:"" },
+      { id:14, title:"The Lost Ship in the Sky",   wiki:"Case_Closed:_The_Lost_Ship_in_the_Sky",  released:"2010-04-17", runtime:103, url:"" },
+      { id:15, title:"Quarter of Silence",         wiki:"Case_Closed:_Quarter_of_Silence",        released:"2011-04-16", runtime:110, url:"" },
+      { id:16, title:"The Eleventh Striker",       wiki:"Case_Closed:_The_Eleventh_Striker",      released:"2012-04-14", runtime:111, url:"" },
+      { id:17, title:"Private Eye in the Distant Sea", wiki:"Case_Closed:_Private_Eye_in_the_Distant_Sea", released:"2013-04-20", runtime:111, url:"" },
+      { id:18, title:"Dimensional Sniper",         wiki:"Case_Closed:_Dimensional_Sniper",        released:"2014-04-19", runtime:111, url:"" },
+      { id:19, title:"Sunflowers of Inferno",      wiki:"Case_Closed:_Sunflowers_of_Inferno",     released:"2015-04-18", runtime:113, url:"" },
+      { id:20, title:"The Darkest Nightmare",      wiki:"Case_Closed:_The_Darkest_Nightmare",     released:"2016-04-16", runtime:112, url:"" },
+      { id:21, title:"The Crimson Love Letter",    wiki:"Case_Closed:_The_Crimson_Love_Letter",   released:"2017-04-15", runtime:112, url:"" },
+      { id:22, title:"Zero the Enforcer",          wiki:"Case_Closed:_Zero_the_Enforcer",         released:"2018-04-13", runtime:111, url:"" },
+      { id:23, title:"The Fist of Blue Sapphire",  wiki:"Case_Closed:_The_Fist_of_Blue_Sapphire", released:"2019-04-12", runtime:110, url:"" },
+      { id:24, title:"The Scarlet Bullet",         wiki:"Case_Closed:_The_Scarlet_Bullet",        released:"2021-04-16", runtime:111, url:"" },
+      { id:25, title:"The Bride of Halloween",     wiki:"Case_Closed:_The_Bride_of_Halloween",    released:"2022-04-15", runtime:111, url:"" },
+      { id:26, title:"Black Iron Submarine",       wiki:"Detective_Conan:_Black_Iron_Submarine",  released:"2023-04-14", runtime:110, url:"" },
+      { id:27, title:"The Million-dollar Pentagram", wiki:"Detective_Conan:_The_Million-Dollar_Pentagram", released:"2024-04-12", runtime:111, url:"", poster:"https://preview.redd.it/just-saw-detective-conan-movie-27-million-dollar-pentagram-v0-sxqv6h9chc4e1.jpeg?width=640&crop=smart&auto=webp&s=bdfc85680a3b6f9adbb238cd7fd21a76d33dc1d7" },
+      { id:28, title:"One-eyed Flashback",         wiki:"Detective_Conan:_One-Eyed_Flashback",    released:"2025-04-18", runtime:110, url:"" }
+    ];
+
+    // Movie sources (Original vs Remastered)
+    // Rule: Movies have NO Remastered Dub in this build.
+    const MOVIE_DB = {};
+    MOVIE_DB[11] = {"original": {"hard": "https://doodstream.com/e/6vsobv7drzgx", "soft": "https://doodstream.com/e/jc0wsmybq8oj"}};
+    MOVIE_DB[12] = {"original": {"hard": "https://doodstream.com/e/4asdw0mofe03", "soft": "https://doodstream.com/e/hsi3krsqwcos"}};
+    MOVIE_DB[14] = {"original": {"hard": "https://doodstream.com/e/cruzxeygr9p1", "soft": "https://doodstream.com/e/dth0z033fqly"}};
+    MOVIE_DB[15] = {"original": {"hard": "https://doodstream.com/e/gspm4ufggxg1", "soft": "https://doodstream.com/e/12s671v6upru"}};
+    MOVIE_DB[17] = {"original": {"hard": "https://doodstream.com/e/exe69q8g4fwm", "soft": "https://doodstream.com/e/em1jhh4potdw"}};
+    MOVIE_DB[18] = {"original": {"hard": "https://doodstream.com/e/qxssifmtu4zc", "soft": ""}};
+    MOVIE_DB[19] = {"original": {"hard": "https://doodstream.com/e/hnppdmkq3l0f", "soft": "https://doodstream.com/e/ojpg3kyx1zwp"}};
+    MOVIE_DB[22] = {"original": {"hard": "https://doodstream.com/e/2jg15xa7dvxd", "soft": "https://doodstream.com/e/0u67n3xfdc5n"}};
+    MOVIE_DB[23] = {"original": {"hard": "https://doodstream.com/e/18elcegp3sfm", "soft": ""}};
+    MOVIE_DB[27] = {"original": {"hard": "https://doodstream.com/e/pr9ueptlevk1", "soft": ""}};
+
+    MOVIES.forEach(m => {
+      MOVIE_DB[m.id] = {
+        original: { dub: m.url || "", hard: "" },
+        remastered: { hard: "", soft: "" }
+      };
+    });
+
+    // Original HARD SUB links (provided by user)
+    MOVIE_DB[1].original.hard = "https://myvidplay.com/e/i5imi0qx8kn5"; // Movie 1 Original Hard Sub
+    MOVIE_DB[2].original.hard = "https://myvidplay.com/e/qessnponwu4y"; // Movie 2 Original Hard Sub
+    MOVIE_DB[3].original.hard = "https://myvidplay.com/e/axx6ie7gzr71"; // Movie 3 Original Hard Sub
+
+    function hasMovieLink(id){
+      const e = MOVIE_DB[id] || {};
+      const o = e.original || {};
+      const r = e.remastered || {};
+      return !!(o.dub || o.hard || r.hard || r.soft);
+    }
+
+    // ANIME SPECIALS (10)
+    const SPECIALS = [
+      { id:1,  title:"Time Travel of the Silver Sky", released:"2004", runtime:50, url:"", type:"special", poster:"https://static.anikai.to/46/i/f/47/676649807e6cc.jpg" },
+      { id:2,  title:"Black History 1", released:"2007", runtime:"2 eps • 25 min", url:"", type:"special", poster:"https://static.anikai.to/0d/i/8/c3/67664aaa7e1b9.jpg" },
+      { id:3,  title:"Lupin III vs Detective Conan", released:"2009", runtime:103, url:"", type:"special", poster:"https://static.anikai.to/27/i/2/0d/6766492fc6366.jpg" },
+      { id:4,  title:"Fugitive: Kogoro Mouri", released:"2014", runtime:90, url:"", type:"special", poster:"https://static.anikai.to/1d/i/e/85/67664937792ad.jpg" },
+      { id:5,  title:"The Disappearance of Edogawa Conan", released:"2014", runtime:90, url:"", type:"special", poster:"https://static.anikai.to/16/i/3/e8/67664920dbd25@300.jpg" },
+      { id:6,  title:"Episode One: The Great Detective Turned Small", released:"2016", runtime:120, url:"", type:"special", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6L3F-J0f36IoDjiQdv01IAaDS02OAdrVgaE1bBx_zaKnM5_k82a9n5W1hjsP1eSkN42tP9M_o2t8yud7nyDYZYyT4X1kj8OurQ-gg9Q&s=10" },
+      { id:7,  title:"Love Story at Police Headquarters ~Wedding Eve~", released:"2022", runtime:50, url:"", type:"special", poster:"https://static.anikai.to/85/i/7/cf/6766491fe4cad@300.jpg" },
+      { id:8,  title:"Lupin III vs Detective Conan: The Movie", released:"2013", runtime:107, url:"", type:"special", poster:"https://static.anikai.to/90/i/3/f1/676649a84e98e.jpg" },
+      { id:9,  title:"The Story of Ai Haibara ~Black Iron Mystery Train~", released:"2023", runtime:90, url:"", type:"special", poster:"https://static.anikai.to/71/i/8/8d/67664947b6e8c@300.jpg" },
+      { id:10, title:"Detective Conan vs. Kid the Phantom Thief", released:"2024", runtime:81, url:"", type:"special", poster:"https://static.anikai.to/ff/i/c/d9/67664ad81c851@300.jpg" }
+    ];
+
+
+    // OVAs (12 + Magic Files + Bonus)
+    const OVAS = [
+      { id:1,  title:"Conan vs Kid vs Yaiba", released:"2000", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_1.jpg" },
+      { id:2,  title:"16 Suspects!?", released:"2002", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_2.jpg" },
+      { id:3,  title:"Conan, Heiji, and the Vanished Boy", released:"2003", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_3.jpg" },
+      { id:4,  title:"Conan, Kid, and the Crystal Mother", released:"2004", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_4.jpg" },
+      { id:5,  title:"The Target is Kogoro!!", released:"2005", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_5.jpg" },
+      { id:6,  title:"Follow the Vanished Diamond!", released:"2006", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_6.jpg" },
+      { id:7,  title:"A Challenge from Agasa!", released:"2007", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_7.jpg" },
+      { id:8,  title:"The Casebook of Sonoko Suzuki", released:"2008", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_8.jpg" },
+      { id:9,  title:"The Stranger from Ten Years Later", released:"2009", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_9.jpg" },
+      { id:10, title:"Kid in Trap Island", released:"2010", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_10.jpg" },
+      { id:11, title:"A Secret Order from London", released:"2011", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_11.jpg" },
+      { id:12, title:"The Miracle of Excalibur", released:"2011", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/OVA_12.jpg" },
+      { id:13, tag:"MAGIC FILE 1", title:"Magic File 1: Shinichi and Ran - Memories of Mahjong Tiles and Tanabata", released:"2007", runtime:23, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/Magic_File_1.jpg" },
+      { id:14, tag:"MAGIC FILE 2", title:"Magic File 2: Kudou Shinichi - The Case of the Mysterious Wall and the Black Lab", released:"2008", runtime:25, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/Magic_File_2.jpg" },
+      { id:15, tag:"MAGIC FILE 3", title:"Magic File 3: Shinichi and Ran - The Memories of Class 1-B", released:"2009", runtime:24, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/Magic_File_3.jpg" },
+      { id:16, tag:"MAGIC FILE 4", title:"Magic File 4: Osaka Okonomiyaki Odyssey", released:"2010", runtime:24, url:"", type:"ova", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpVjE6Gp6EpAZMOLURRpATe2drDIenxy1akg&s" },
+      { id:17, tag:"MAGIC FILE 5", title:"Magic File 5: Niigata~Tokyo Souvenir Capriccio", released:"2011", runtime:24, url:"", type:"ova", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpJgVVbYWPOhG9tYQhEytAMPaHtVwhlKhCnQ&s" },
+      { id:18, tag:"BONUS FILE", title:"Bonus File 1: Flower of Fantasista", released:"2012", runtime:11, url:"", type:"ova", poster:"https://www.detectiveconanworld.com/wiki/Special:FilePath/The_Mysterious_Murder_Plan_(The_Making_of_Conan).jpg" }
+    ];
+
+    // Spin-offs (posters provided by user)
+    const SPINOFFS = [
+      { id:1, title:"Magic Kaito", released:"2010", runtime:"12 eps", url:"", type:"spinoff", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUsaTK-v0S8D6d9vY-lXU4L_eUpC_A9r0ndqAJsOD63uE2-qBi21yMAj7AMwrzOgupVz6xiS6R5dCdmVNtYlnBWWkkTdwUaJkIY7wFa5E&s=10" },
+      { id:2, title:"Magic Kaito 1412", released:"2014", runtime:"24 eps", url:"", type:"spinoff", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsWUL3C9UQhAhb2ThoKI2D56ifKN33SYSN2pwgM459cak-wlSCfQ0-HSRAE9t9RhvlK2xkP1fF2PSn58rwRuFf8pjHzW-njGXN3s2Bb10&s=10" },
+      { id:3, title:"Zero's Tea Time", released:"2022", runtime:"6 eps", url:"", type:"spinoff", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ6FHlvzCqXuCjn8_cuqnvHjP2X_kDHqCL5_EU2JD2sbFwBg32hQw6zP-Ggpiu_6ZgGWxPN70m94YXWOBha4beXrznu8ffvytKSopTXDo&s" },
+      { id:4, title:"The Culprit Hanzawa", released:"2022", runtime:"12 eps", url:"", type:"spinoff", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTnofI9t3IHf3ylUGddYdp5hl4Ok0IhiGt8vhRlsEIZubOY53jEl0SmyCNnTFu6TRc1VEWsqHijMhGL3NsJHhHUUVOetrt6HQ3N0JqQQ&s=10" }
+    ];
+
+    // EPISODES 1–1191. Selection 1–100 for quick access. Titles: Detective Conan World.
+    const EP_MAX = 1191;
+    const EP_SELECTION = 100;
+
+    // Your original-dub links (episode 1 + 2-30) from your base file.
+    const EP_DB = {};
+    EP_DB[3] = {"original": {"soft": "https://doodstream.com/e/7m9l9qxht0i6"}, "remastered": {}};
+    EP_DB[6] = {"original": {"soft": "https://doodstream.com/e/le7i3kx9e3ol"}, "remastered": {}};
+    EP_DB[7] = {"original": {"soft": "https://doodstream.com/e/un6jaavy1fia"}, "remastered": {}};
+    EP_DB[9] = {"original": {"soft": "https://doodstream.com/e/1p4yr98p1sec"}, "remastered": {}};
+    EP_DB[14] = {"original": {"soft": "https://doodstream.com/e/tr4xwtvebj5k"}, "remastered": {}};
+    EP_DB[17] = {"original": {"soft": "https://doodstream.com/e/90naoowaa1ha"}, "remastered": {}};
+    EP_DB[19] = {"original": {"soft": "https://doodstream.com/e/t6l8arom6058"}, "remastered": {}};
+    EP_DB[23] = {"original": {"soft": "https://doodstream.com/e/q3uy8sgxl019"}, "remastered": {}};
+    EP_DB[27] = {"original": {"soft": "https://doodstream.com/e/ezidh1q99m2i"}, "remastered": {}};
+    EP_DB[28] = {"original": {"soft": "https://doodstream.com/e/zu6vukswvk54"}, "remastered": {}};
+    EP_DB[219] = {"original": {"soft": "https://doodstream.com/e/a1z5oyxkqwwo"}, "remastered": {}};
+    EP_DB[255] = {"original": {"soft": "https://doodstream.com/e/f012m45jwqvz"}, "remastered": {}};
+    EP_DB[258] = {"original": {"soft": "https://doodstream.com/e/n4je0eypf64i"}, "remastered": {}};
+    EP_DB[279] = {"original": {"soft": "https://doodstream.com/e/bmmjln6cpp2q"}, "remastered": {}};
+    EP_DB[281] = {"original": {"soft": "https://doodstream.com/e/fwck1iwuy1dp"}, "remastered": {}};
+    EP_DB[297] = {"original": {"soft": "https://doodstream.com/e/jkovun1sgrep"}, "remastered": {}};
+    EP_DB[308] = {"original": {"soft": "https://doodstream.com/e/rti5wx2ox1b7"}, "remastered": {}};
+    EP_DB[310] = {"original": {"soft": "https://doodstream.com/e/rv7qzyas2jxr"}, "remastered": {}};
+    EP_DB[311] = {"original": {"soft": "https://doodstream.com/e/zyhoraz4fes8"}, "remastered": {}};
+    EP_DB[724] = {"original": {"soft": "https://doodstream.com/e/249l6q1in9wk"}, "remastered": {}};
+    EP_DB[727] = {"original": {"soft": "https://doodstream.com/e/r6oc9izsraig"}, "remastered": {}};
+    EP_DB[728] = {"original": {"hard": "https://doodstream.com/e/tkr9e8of9hb4", "soft": "https://doodstream.com/e/bii5verwvlxu"}, "remastered": {}};
+    EP_DB[741] = {"original": {"hard": "https://doodstream.com/e/gle8qksw6x9s", "soft": "https://doodstream.com/e/o1yry10cnkcd"}, "remastered": {}};
+    EP_DB[742] = {"original": {"hard": "https://doodstream.com/e/tel35g58w48b", "soft": "https://doodstream.com/e/cijpoqgw6rp6"}, "remastered": {}};
+    EP_DB[743] = {"original": {"hard": "https://doodstream.com/e/1blkhyznaegj", "soft": "https://doodstream.com/e/q78cmc91jkvt"}, "remastered": {}};
+    EP_DB[744] = {"original": {"hard": "https://doodstream.com/e/8vk3r2ikj1lo", "soft": "https://doodstream.com/e/z6jklcj2e0jk"}, "remastered": {}};
+    EP_DB[745] = {"original": {"hard": "https://doodstream.com/e/qgqbjzmltiic", "soft": "https://doodstream.com/e/l1tbiiv8nt9m"}, "remastered": {}};
+    EP_DB[747] = {"original": {"hard": "https://doodstream.com/e/sbv1pju3vxtg", "soft": "https://doodstream.com/e/1otfehliuo8e"}, "remastered": {}};
+    EP_DB[756] = {"original": {"hard": "https://doodstream.com/e/wfe7cuaqqgm4", "soft": "https://doodstream.com/e/mqgcgi59nhn7"}, "remastered": {}};
+    EP_DB[758] = {"original": {"hard": "https://doodstream.com/e/1yg84ikc8d3z", "soft": "https://doodstream.com/e/mbru7arkds0z"}, "remastered": {}};
+    EP_DB[761] = {"original": {"hard": "https://doodstream.com/e/953t71ni94ka", "soft": "https://doodstream.com/e/r2u9hd7caad2"}, "remastered": {}};
+    EP_DB[1190] = {"original": {"hard": "https://doodstream.com/e/qnqjsmg7sjun", "soft": "https://doodstream.com/e/tjlvmrwkfu6n"}, "remastered": {}};
+    EP_DB[1191] = {"original": {"hard": "https://doodstream.com/e/o11ojff99u8d", "soft": "https://doodstream.com/e/ywg1r1bo9hfe"}, "remastered": {}};
+    EP_DB[1193] = {"original": {"hard": "https://doodstream.com/e/l5vn4mc79asw", "soft": "https://doodstream.com/e/bjld5kf51qv3"}, "remastered": {}};
+
+
+    // Encrypted Remastered Hard Sub URLs
+    const ENCRYPTED_REMASTERED_HARD = {};
+
+
+// XOR Decryption function
+function decryptUrl(encrypted) {
+  const key = "DetectiveConan2024";
+  try {
+    const encryptedBytes = atob(encrypted);
+    const keyBytes = key.split('').map(c => c.charCodeAt(0));
+    let decrypted = '';
+    for (let i = 0; i < encryptedBytes.length; i++) {
+      const byte = encryptedBytes.charCodeAt(i);
+      const keyByte = keyBytes[i % keyBytes.length];
+      decrypted += String.fromCharCode(byte ^ keyByte);
+    }
+    return decrypted;
+  } catch(e) {
+    console.error('Decryption error:', e);
+    return '';
+  }
+}
+
+
+
+
+    /* ============================
+       USER PASTE AREA (EP ORIGINAL DUB LINKS)
+       Put your Original Dub embed links here, keyed by episode number.
+       Example:
+       1: "https://example.com/embed1",
+       2: "https://example.com/embed2",
+       ============================ */
+    const USER_ORIGINAL_DUB_EP = {
+      // 1: "",
+      // 2: "",
+      // ...
+      // 130: ""
+    };
+    const DUB_LINKS_2_30 = [
+      "https://myvidplay.com/e/xkmgptr60uqp","https://myvidplay.com/e/7wb05fofjfp2","https://myvidplay.com/e/9cuzcutha6og","https://myvidplay.com/e/qdlzdfs596nm",
+      "https://myvidplay.com/e/awkkoi8dwurh","https://myvidplay.com/e/5i4xra06zarp","https://myvidplay.com/e/tif2rks1k3sz","https://myvidplay.com/e/9mcwrngweurb",
+      "https://myvidplay.com/e/m1xw1n1a9o39","https://myvidplay.com/e/41dmi9oe3oyd","https://myvidplay.com/e/zmyh79uyl6t4","https://myvidplay.com/e/xmgevh99tzc5",
+      "https://myvidplay.com/e/gj1nbm7344hp","https://myvidplay.com/e/5wiaaoprt1ra","https://myvidplay.com/e/acrctmao45mz","https://myvidplay.com/e/jhhyodv5ibb7",
+      "https://myvidplay.com/e/u2zpjd2v2pgc","https://myvidplay.com/e/g8sskdujcn3j","https://myvidplay.com/e/dvuthfwby7wv","https://myvidplay.com/e/ffjm59ghaw98",
+      "https://myvidplay.com/e/5hnjn3cdca4n","https://myvidplay.com/e/4uv3s8j0hiek","https://myvidplay.com/e/ixifhpatfhkf","https://myvidplay.com/e/tjdg7e10x987",
+      "https://myvidplay.com/e/o0qbk21x4to1","https://myvidplay.com/e/k3iaeojo4p9d","https://myvidplay.com/e/oz3imdo3pyvk","https://myvidplay.com/e/7lkaeysbtff2",
+      "https://myvidplay.com/e/cxd0sie9yxhp"
+    ];
+    EP_DB[1] = { original: { dub: "https://myvidplay.com/e/5adljjnnxwyq" } };
+    DUB_LINKS_2_30.forEach((url, i) => {
+      const ep = i + 2;
+      if (!EP_DB[ep]) EP_DB[ep] = { original: {} };
+      EP_DB[ep].original.dub = url;
+    });
+
+    // Episode titles + movie posters are fetched from Wikipedia REST endpoints and cached locally.
+    const cache = {
+      epTitles: {},       // {1:"Title", ...}
+      movieThumbs: {},    // {wiki:"https://...jpg", ...}
+      specialThumbs: {},  // {id:"https://...jpg", ...}
+      ovaThumbs: {},      // {id:"https://...jpg", ...}
+      wikiSummaries: {}  // {wiki:"summary text", ...}
+    };
+
+    const EPISODE_POSTER = 'https://upload.wikimedia.org/wikipedia/en/6/6e/Detective_Conan_anime.jpg';
+    const FALLBACK_POSTER = 'https://m.media-amazon.com/images/M/MV5BNGNjMjVmODYtMGMzZi00MWUyLTk1ZDQtYzI2ZTk2MmYzYTZiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg';
+
+    // Detective Conan World titles — Episode only (DCW). 1–129 from user list; 130+ use "Episode N".
+    const EP_TITLES_DCW = {
+    "1": "Roller Coaster Murder Case",
+    "4": "The Coded Map of the City Case",
+    "8": "Art Museum Owner Murder Case",
+    "11": "Moonlight Sonata Murder Case (1 Hour Special)",
+    "14": "The Mysterious Shooting Message Case",
+    "17": "Hijacked Department Store Case",
+    "21": "On Location, TV Drama Murder Case",
+    "24": "The Mysterious Woman With Amnesia Case",
+    "27": "Kogoro",
+    "30": "Alibi Testimony Murder Case",
+    "34": "Mountain Villa Bandaged Man Murder Case (Part 1)",
+    "36": "Monday Night 7:30 p.m. Murder Case",
+    "39": "Wealthy Daughter Murder Case (Part 1)",
+    "42": "Karaoke Box Murder Case",
+    "43": "Conan Edogawa Kidnapping Case",
+    "46": "Alpine Hut in the Snowy Mountain Murder Case",
+    "49": "Diplomat Murder Case (Part 2)",
+    "52": "The Mist Goblin Legend Murder Case (1 Hour Special)",
+    "55": "The Train Trick Murder Case",
+    "58": "Holmes Freak Murder Case (Part 2)",
+    "61": "A Ghost Ship Murder Case (Part 1)",
+    "64": "The Third Fingerprint Murder Case",
+    "67": "Stage Actress Murder Case",
+    "70": "Night Baron Murder Case (The Resolution)",
+    "73": "The Detective Boys",
+    "76": "Conan vs. Kaitou Kid (1 Hour Special)",
+    "78": "Distinguished Family",
+    "80": "The Wandering Artist Murder Case",
+    "83": "General Hospital Murder Case",
+    "86": "The Kidnapping Location Case",
+    "89": "Dracula",
+    "92": "The Fearful Traversing Murder Case (Part 1)",
+    "95": "Kogoro",
+    "97": "The Farewell Wine Murder Case",
+    "100": "The Memories of First Love Case (Part 1)",
+    "103": "The Historical Actor Murder Case (Part 2)",
+    "105": "The Mysterious Mansion of a Band of Thieves Case (Part 2)",
+    "107": "The Mysterious Mole Alien Case (Part 1)",
+    "110": "Cooking Classroom Murder Case (Part 1)",
+    "112": "The Seven Mysteries of Teitan Elementary School Case",
+    "115": "Scuba Diving Murder Case (Part 2)",
+    "118": "The Naniwa Serial Murder Case (1 Hour Special)",
+    "121": "The Locked Bathroom Murder Case (Part 1)",
+    "124": "A Mysterious Sniper Murder Case (Part 1)",
+    "126": "The Traveling Drama Troupe Murder Case (Part 1)",
+    "128": "The Black Organization: One Billion Yen Robbery Case",
+    "1192": "Mitsuhiko Tsuburaya's Detective Notes 4",
+    "1193": "Kid VS Hakuba: The Azure Throne (Part 1)"
+};
+
+    function hasEpisodeLink(ep){
+      if(!EP_DB[ep]) return false;
+      const o = EP_DB[ep].original || {};
+      const r = EP_DB[ep].remastered || {};
+      return !!(o.dub || o.hard || o.soft || r.dub || r.hard || r.soft);
+    }
+
+    /* =========================
+       STATE
+       ========================= */
+    const state = {
+      unlocked: false,
+      kind: 'home',
+      watchType: null,
+      ep: 1,
+      movieId: 1,
+      specialId: 1,
+      ovaId: 1,
+      mode: 'original',
+      type: localStorage.getItem('pref') || 'dub',
+      glow: parseInt(localStorage.getItem('glow') || '70', 10),
+      epSelectorMode: localStorage.getItem('epSelMode') || 'list',
+      theater: false,
+      theaterGlowColor: localStorage.getItem('theaterGlowColor') || '#ff00ff',
+      theaterGlowStrength: parseInt(localStorage.getItem('theaterGlowStrength') || '65', 10),
+      epRangeStart: 1   // 1, 101, 201, ... for 1–100 grid
+    };
+
+    /* =========================
+       UI HELPERS
+       ========================= */
+    function qs(sel){return document.querySelector(sel);}
+    function qsa(sel){return [...document.querySelectorAll(sel)];}
+
+    function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+    function openModal(id){ document.getElementById(id).classList.add('active'); }
+
+    function toast(msg){
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.add('show');
+      window.clearTimeout(toast._t);
+      toast._t = window.setTimeout(()=>el.classList.remove('show'), 2200);
+    }
+
+    // Navbar scroll glass
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+    });
+
+    function toggleSettings(){
+      document.getElementById('settings-panel').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('active');
+    }
+
+    function setTheme(t){
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+      toast(`Theme: ${t}`);
+    }
+
+    function savePref(v){
+      state.type = v;
+      localStorage.setItem('pref', v);
+      toast(`Default mode: ${v}`);
+      if(state.watchType === 'ep') loadSource();
+    }
+
+    function playRandom(){
+      const ep = Math.floor(Math.random() * EP_MAX) + 1;
+      toast(`Random Episode: ${ep}`);
+      router.go(`/watch/ep/${ep}`);
+    }
+
+    function setGlow(v){
+      const pct = parseInt(v, 10);
+      state.glow = pct;
+      localStorage.setItem('glow', String(pct));
+      document.getElementById('glowVal').textContent = `${pct}%`;
+      document.documentElement.style.setProperty('--glow', String(Math.max(0, pct)/100));
+      toast(`Glow: ${pct}%`);
+    }
+
+
+    function setEpSelectorMode(v){
+      state.epSelectorMode = v;
+      localStorage.setItem('epSelMode', v);
+      toast(v === 'grid100' ? 'Episode selector: grid' : 'Episode selector: list');
+      if(state.watchType === 'ep') renderEpisodeList();
+    }
+
+    function hexToRgbStr(hex){
+      const h = (hex || '').replace('#','').trim();
+      if(h.length === 3){
+        const r = parseInt(h[0]+h[0],16), g=parseInt(h[1]+h[1],16), b=parseInt(h[2]+h[2],16);
+        return `${r},${g},${b}`;
+      }
+      if(h.length !== 6) return '255,0,255';
+      const r = parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16);
+      return `${r},${g},${b}`;
+    }
+
+    function applyTheaterGlow(){
+      const rgb = hexToRgbStr(state.theaterGlowColor);
+      const strength = Math.max(0, Math.min(100, state.theaterGlowStrength)) / 100;
+      document.documentElement.style.setProperty('--theater-glow-rgb', rgb);
+      document.documentElement.style.setProperty('--theater-glow-strength', String(strength));
+      const c = document.getElementById('theaterGlowColor');
+      const r = document.getElementById('theaterGlowRange');
+      const v = document.getElementById('theaterGlowVal');
+      if(c) c.value = state.theaterGlowColor;
+      if(r) r.value = String(state.theaterGlowStrength);
+      if(v) v.textContent = `${state.theaterGlowStrength}%`;
+    }
+
+    function setTheaterGlowColor(hex){
+      state.theaterGlowColor = hex;
+      localStorage.setItem('theaterGlowColor', hex);
+      applyTheaterGlow();
+    }
+
+    function setTheaterGlowStrength(v){
+      const pct = parseInt(v, 10);
+      state.theaterGlowStrength = isFinite(pct) ? pct : 65;
+      localStorage.setItem('theaterGlowStrength', String(state.theaterGlowStrength));
+      applyTheaterGlow();
+    }
+
+    function toggleTheater(force, silent=false){
+      const on = (typeof force === 'boolean') ? force : !state.theater;
+      state.theater = on;
+      document.body.classList.toggle('theater', on);
+      const btn = document.getElementById('theaterBtn');
+      if(btn) btn.classList.toggle('active', on);
+    }
+
+    // Password hash (SHA-256 of "DetectiveConan") — no plaintext password stored
+    const ENCRYPTED_PASS_HASH = "elcNUlckDFEUG0NMeFQdVlNQBXVbCgdYcg1UQE5EFX8HGAEIBgR2XVZYDHRcUUNJFkJ4VEALVVQHclhcBwwmWg==";
+
+    function decryptHash(encrypted) {
+      const key = "ConanEncryptKey2024";
+      try {
+        const encryptedBytes = atob(encrypted);
+        const keyBytes = key.split('').map(c => c.charCodeAt(0));
+        let decrypted = '';
+        for (let i = 0; i < encryptedBytes.length; i++) {
+          const byte = encryptedBytes.charCodeAt(i);
+          const keyByte = keyBytes[i % keyBytes.length];
+          decrypted += String.fromCharCode(byte ^ keyByte);
+        }
+        return decrypted;
+      } catch(e) {
+        console.error('Decryption error:', e);
+        return '';
+      }
+    }
+
+    async function sha256Hex(msg){
+      const buf = new TextEncoder().encode(msg);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2,"0")).join("");
+    }
+
+    async function checkPass(){
+      const p = (document.getElementById('sitePass')?.value || "").trim();
+      const hex = await sha256Hex(p);
+      const correctHash = decryptHash(ENCRYPTED_PASS_HASH);
+      if(hex === correctHash){
+        state.unlocked = true;
+        closeModal('passModal');
+        toast('Unlocked.');
+        // If the user tried to open something before unlocking, re-render current route
+        renderRoute();
+      }else{
+        alert('ACCESS DENIED');
+      }
+    }
+
+    /* =========================
+       ROUTER (hash-based)
+       ========================= */
+    const router = {
+      go(path){
+        // preserve query
+        if(!path.startsWith('/')) path = '/' + path;
+        const target = '#'+path;
+        if(location.hash !== target) location.hash = target;
+        else renderRoute();
+      },
+      parse(){
+        let h = location.hash || '#/';
+        h = h.slice(1); // remove #
+        if(!h.startsWith('/')) h = '/' + h;
+        // Split query
+        const [path, queryStr] = h.split('?');
+        const query = {};
+        if(queryStr){
+          queryStr.split('&').forEach(pair=>{
+            const [k,v] = pair.split('=');
+            if(k) query[decodeURIComponent(k)] = decodeURIComponent(v||'');
+          });
+        }
+        return { path, query };
+      }
+    };
+
+    window.addEventListener('hashchange', renderRoute);
+
+    /* =========================
+       VIEW MANAGEMENT
+       ========================= */
+    function setHeroMini(isMini){
+      const hero = document.getElementById('hero');
+      if(!hero) return;
+      // When leaving Home (search/watch), hide the big hero so it doesn't clash with the fixed topbar.
+      hero.classList.toggle('hidden', !!isMini);
+      hero.classList.remove('min');
+    }
+
+    function showView(id){
+      qsa('.view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if(id !== 'view-watch' && state.theater) toggleTheater(false, true);
+    }
+
+    function setDataStatus(text){
+      const el = document.getElementById('dataStatus');
+      el.textContent = text;
+    }
+
+    /* =========================
+       WIKIPEDIA FETCHING (posters + ep titles)
+       ========================= */
+
+    // Load cached data
+    (function loadCache(){
+      try{
+        const t = JSON.parse(localStorage.getItem('cc_ep_titles') || '{}');
+        const m = JSON.parse(localStorage.getItem('cc_movie_thumbs') || '{}');
+        const s = JSON.parse(localStorage.getItem('cc_special_thumbs') || '{}');
+        const o = JSON.parse(localStorage.getItem('cc_ova_thumbs') || '{}');
+        const w = JSON.parse(localStorage.getItem('cc_wiki_summaries') || '{}');
+        cache.epTitles = t || {};
+        cache.movieThumbs = m || {};
+        cache.specialThumbs = s || {};
+        cache.ovaThumbs = o || {};
+        cache.wikiSummaries = w || {};
+      }catch(e){}
+    })();
+
+    function saveCache(){
+      localStorage.setItem('cc_ep_titles', JSON.stringify(cache.epTitles));
+      localStorage.setItem('cc_movie_thumbs', JSON.stringify(cache.movieThumbs));
+      localStorage.setItem('cc_special_thumbs', JSON.stringify(cache.specialThumbs));
+      localStorage.setItem('cc_ova_thumbs', JSON.stringify(cache.ovaThumbs));
+      localStorage.setItem('cc_wiki_summaries', JSON.stringify(cache.wikiSummaries || {}));
+    }
+
+    async function fetchMovieThumb(wikiTitle){
+      if(cache.movieThumbs[wikiTitle]) return cache.movieThumbs[wikiTitle];
+
+      // Wikipedia REST summary endpoint (CORS enabled)
+      const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${wikiTitle}`;
+      try{
+        const r = await fetch(url, { headers: { 'accept':'application/json' }});
+        if(!r.ok) throw new Error('Bad response');
+        const j = await r.json();
+        const img = (j.thumbnail && j.thumbnail.source) ? j.thumbnail.source : '';
+        cache.movieThumbs[wikiTitle] = img || '';
+        saveCache();
+        return img || '';
+      }catch(e){
+        cache.movieThumbs[wikiTitle] = '';
+        saveCache();
+        return '';
+      }
+    }
+
+
+    async function fetchWikiSummary(wikiTitle){
+      if(!wikiTitle) return '';
+      if(cache.wikiSummaries && cache.wikiSummaries[wikiTitle]) return cache.wikiSummaries[wikiTitle];
+
+      const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${wikiTitle}`;
+      try{
+        const r = await fetch(url, { headers: { 'accept':'application/json' }});
+        if(!r.ok) throw new Error('Bad response');
+        const j = await r.json();
+        const extract = (j.extract || j.description || '').trim();
+        cache.wikiSummaries[wikiTitle] = extract || '';
+        saveCache();
+        return extract || '';
+      }catch(e){
+        cache.wikiSummaries[wikiTitle] = '';
+        saveCache();
+        return '';
+      }
+    }
+
+
+    async function fetchEpisodeTitles1to130(){
+      // v10+: Load episode titles (1..EP_MAX) from DetectiveConanWorld (flat ep→title map).
+      // Note: The "Anime" page can lag behind the newest broadcasts, so we always refresh the latest season page too.
+
+      const have = Object.keys(cache.epTitles || {}).length;
+
+      // Always refresh latest season titles so brand-new episodes (like 1191) show up correctly.
+      await refreshLatestSeasonTitles();
+
+      if(have >= (EP_MAX - 10) && cache.epTitles && cache.epTitles[EP_MAX]) return cache.epTitles;
+
+      const apiAnime = "https://www.detectiveconanworld.com/wiki/api.php?action=parse&page=Anime&prop=text&formatversion=2&format=json&origin=*";
+
+      try{
+        const r = await fetch(apiAnime, { headers: { "accept":"application/json" }});
+        if(!r.ok) throw new Error("Bad response");
+        const data = await r.json();
+        const html = data?.parse?.text || "";
+        if(!html) throw new Error("No html");
+
+        const doc = new DOMParser().parseFromString(html, "text/html");
+
+        // The Anime page contains multiple episode tables; we parse them all and map Jpn# → Episode title.
+        const tables = [...doc.querySelectorAll("table")].filter(t => {
+          const txt = (t.textContent || "");
+          return txt.includes("Jpn#") && txt.includes("Episode title");
+        });
+
+        for(const table of tables){
+          const rows = [...table.querySelectorAll("tr")];
+          for(const row of rows){
+            const tds = row.querySelectorAll("td");
+            if(!tds || tds.length < 3) continue;
+
+            const jpn = (tds[0].textContent || "").replace(/\s+/g," ").trim();
+
+            // Accept single numbers or ranges like "1190-1191"
+            const eps = parseJpnEpisodeNums(jpn);
+            if(!eps.length) continue;
+
+            const titleCell = tds[2];
+            const a = titleCell.querySelector("a");
+            const title = ((a && a.textContent) ? a.textContent : (titleCell.textContent || "")).replace(/\s+/g," ").trim();
+            if(!title) continue;
+
+            for(const ep of eps){
+              if(!(ep >= 1 && ep <= EP_MAX)) continue;
+              cache.epTitles[ep] = title;
+            }
+          }
+        }
+
+        // Refresh latest season again to ensure newest episodes are accurate.
+        await refreshLatestSeasonTitles();
+
+        saveCache();
+        return cache.epTitles;
+      }catch(e){
+        // Keep whatever we already have cached.
+        return cache.epTitles;
+      }
+    }
+
+    async function refreshLatestSeasonTitles(){
+      try{
+        const seasonMap = await fetchDcwSeasonTitles(31);
+        let changed = false;
+        for(const k in seasonMap){
+          const ep = parseInt(k, 10);
+          if(!(ep >= 1 && ep <= EP_MAX)) continue;
+          if(cache.epTitles[ep] !== seasonMap[k]){
+            cache.epTitles[ep] = seasonMap[k];
+            changed = true;
+          }
+        }
+        if(changed) saveCache();
+      }catch(_e){
+        // ignore
+      }
+    }
+
+    async function fetchDcwSeasonTitles(seasonNum){
+      const api = `https://www.detectiveconanworld.com/wiki/api.php?action=parse&page=Season_${seasonNum}&prop=text&formatversion=2&format=json&origin=*`;
+      const r = await fetch(api, { headers: { "accept":"application/json" }});
+      if(!r.ok) throw new Error(`DCW Season ${seasonNum} fetch failed`);
+
+      const data = await r.json();
+      const html = data?.parse?.text || "";
+      if(!html) return {};
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+
+      const tables = [...doc.querySelectorAll("table")].filter(t => {
+        const txt = (t.textContent || "");
+        return txt.includes("Jpn#") && txt.includes("Episode title");
+      });
+
+      const map = {};
+      for(const table of tables){
+        const rows = [...table.querySelectorAll("tr")];
+        for(const row of rows){
+          const tds = row.querySelectorAll("td");
+          if(!tds || tds.length < 3) continue;
+
+          const jpn = (tds[0].textContent || "").replace(/\s+/g," ").trim();
+          const eps = parseJpnEpisodeNums(jpn);
+          if(!eps.length) continue;
+
+          const titleCell = tds[2];
+          const a = titleCell.querySelector("a");
+          const title = ((a && a.textContent) ? a.textContent : (titleCell.textContent || "")).replace(/\s+/g," ").trim();
+          if(!title) continue;
+
+          for(const ep of eps){
+            map[ep] = title;
+          }
+        }
+      }
+      return map;
+    }
+
+    function parseJpnEpisodeNums(txt){
+      txt = (txt || "").replace(/ /g, " ").trim();
+      if(!txt) return [];
+
+      // Supports: "1000", "1000-1001", "1000–1001", and comma-separated combos.
+      const parts = txt.split(/[,]+/).map(s => s.trim()).filter(Boolean);
+      const out = [];
+
+      for(const part0 of parts){
+        const part = part0.replace(/\s+/g,"");
+        const m = part.match(/^(\d+)[–-](\d+)$/);
+        if(m){
+          const a = parseInt(m[1], 10);
+          const b = parseInt(m[2], 10);
+          const lo = Math.min(a, b);
+          const hi = Math.max(a, b);
+          for(let i=lo; i<=hi; i++) out.push(i);
+        }else if(/^\d+$/.test(part)){
+          out.push(parseInt(part, 10));
+        }
+      }
+
+      return out;
+    }
+
+/* =========================
+       RENDER: HOME
+       ========================= */
+    function renderHome(){
+      setHeroMini(false);
+      showView('view-home');
+
+      const grid = document.getElementById('homeGrid');
+      grid.innerHTML = '';
+
+      // Section: TV Episodes — 1–100 area grid, 1–1191 total
+      const epWrap = document.createElement('div');
+      epWrap.style.cssText = 'grid-column:1/-1;margin:20px 0 10px;';
+      const epHeader = document.createElement('div');
+      epHeader.style.cssText = 'border-bottom:2px solid var(--primary);padding-bottom:8px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px';
+      epHeader.innerHTML = '<div><h2 style="margin:0;font-size:1.5rem;color:var(--primary)">📺 TV Episodes</h2><p style="margin:4px 0 0;color:var(--muted);font-weight:700">Episodes 1–1191 • Original Dub 1–130 • Remastered 1–723 • 724+ Original Hard/Soft</p></div>';
+      const rangeDiv = document.createElement('div');
+      rangeDiv.className = 'ep-range-wrap';
+      rangeDiv.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center';
+      const rangeLabel = document.createElement('span');
+      rangeLabel.className = 'chip';
+      rangeLabel.textContent = 'Range:';
+      rangeDiv.appendChild(rangeLabel);
+      for(let start = 1; start <= EP_MAX; start += 100){
+        const end = Math.min(start + 99, EP_MAX);
+        const btn = document.createElement('button');
+        btn.className = 'btn ghost' + (state.epRangeStart === start ? ' active' : '');
+        btn.textContent = `${start}–${end}`;
+        btn.onclick = () => { state.epRangeStart = start; renderHome(); };
+        rangeDiv.appendChild(btn);
+      }
+      epHeader.appendChild(rangeDiv);
+      epWrap.appendChild(epHeader);
+
+      const epGrid = document.createElement('div');
+      epGrid.className = 'ep-grid';
+      const lo = state.epRangeStart;
+      const hi = Math.min(lo + 99, EP_MAX);
+      for(let ep = lo; ep <= hi; ep++){
+        const tile = document.createElement('div');
+        tile.className = 'ep-tile';
+        tile.title = formatEpTitle(ep);
+        tile.onclick = () => router.go(`/watch/ep/${ep}`);
+        const title = EP_TITLES_DCW[ep] || cache.epTitles[ep] || '';
+        tile.innerHTML = `<span class="ep-tile-num">${ep}</span><span class="ep-tile-title">${escapeHtml(title || ('Episode ' + ep))}</span>`;
+        epGrid.appendChild(tile);
+      }
+      epWrap.appendChild(epGrid);
+      grid.appendChild(epWrap);
+
+      // Section: Movies (all 28)
+      const movHeader = document.createElement('div');
+      movHeader.style.cssText = 'grid-column:1/-1;margin:30px 0 10px;border-bottom:2px solid var(--primary);padding-bottom:8px';
+      movHeader.innerHTML = '<h2 style="margin:0;font-size:1.5rem;color:var(--primary)">🎬 Movies</h2><p style="margin:4px 0 0;color:var(--muted);font-weight:700">All Detective Conan theatrical releases</p>';
+      grid.appendChild(movHeader);
+
+      MOVIES.forEach(m => {
+        grid.appendChild(makeCard({
+          tag:`MOVIE ${m.id}`,
+          title:m.title,
+          sub:`Released ${m.released} • ${fmtRuntime(m.runtime)}`,
+          kind:'movie',
+          id:m.id,
+          posterKey:m.poster ? null : m.wiki,
+          fallbackImg:m.poster || FALLBACK_POSTER,
+          comingSoon: !hasMovieLink(m.id)
+        }));
+      });
+
+      // Section: Anime Specials (10)
+      const specHeader = document.createElement('div');
+      specHeader.style.cssText = 'grid-column:1/-1;margin:30px 0 10px;border-bottom:2px solid var(--primary);padding-bottom:8px';
+      specHeader.innerHTML = '<h2 style="margin:0;font-size:1.5rem;color:var(--primary)">⭐ Anime Specials</h2><p style="margin:4px 0 0;color:var(--muted);font-weight:700">10 specials</p>';
+      grid.appendChild(specHeader);
+
+      SPECIALS.forEach(s => {
+        grid.appendChild(makeCard({
+          tag:`SPECIAL ${s.id}`,
+          title:s.title,
+          sub:`Released ${s.released} • ${fmtRuntime(s.runtime)}`,
+          kind:'special',
+          id:s.id,
+          posterKey:null,
+          fallbackImg: s.poster || FALLBACK_POSTER,
+          comingSoon: !s.url
+        }));
+      });
+
+      // Section: OVAs (18)
+      const ovaHeader = document.createElement('div');
+      ovaHeader.style.cssText = 'grid-column:1/-1;margin:30px 0 10px;border-bottom:2px solid var(--primary);padding-bottom:8px';
+      ovaHeader.innerHTML = '<h2 style="margin:0;font-size:1.5rem;color:var(--primary)">💿 OVAs & Magic Files</h2><p style="margin:4px 0 0;color:var(--muted);font-weight:700">12 OVAs + Magic Files + Bonus Files</p>';
+      grid.appendChild(ovaHeader);
+
+      OVAS.forEach(o => {
+        grid.appendChild(makeCard({
+          tag:(o.tag || `OVA ${o.id}`),
+          title:o.title,
+          sub:`Released ${o.released} • ${fmtRuntime(o.runtime)}`,
+          kind:'ova',
+          id:o.id,
+          posterKey:null,
+          fallbackImg: o.poster || FALLBACK_POSTER,
+          comingSoon: !o.url
+        }));
+      });
+      
+      // Section: Spin-offs (3)
+      const spinHeader = document.createElement('div');
+      spinHeader.style.cssText = 'grid-column:1/-1;margin:30px 0 10px;border-bottom:2px solid var(--primary);padding-bottom:8px';
+      spinHeader.innerHTML = '<h2 style="margin:0;font-size:1.5rem;color:var(--primary)">🎭 Spin-offs</h2><p style="margin:4px 0 0;color:var(--muted);font-weight:700">Magic Kaito, Zero\'s Tea Time, and more</p>';
+      grid.appendChild(spinHeader);
+
+      SPINOFFS.forEach(s => {
+        grid.appendChild(makeCard({
+          tag:`SPIN-OFF ${s.id}`,
+          title:s.title,
+          sub:`Released ${s.released} • ${s.runtime}`,
+          kind:'spinoff',
+          id:s.id,
+          posterKey:null,
+          fallbackImg: s.poster || FALLBACK_POSTER,
+          comingSoon: !s.url
+        }));
+      });
+    }
+
+    function formatEpTitle(ep){
+      const name = EP_TITLES_DCW[ep] || cache.epTitles[ep];
+      return name ? `Episode ${ep} • ${name}` : `Episode ${ep}`;
+    }
+
+    /* =========================
+       CARDS
+       ========================= */
+    function makeCard({tag,title,sub,kind,id,posterKey,fallbackImg,comingSoon,originalDub}){
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const img = document.createElement('img');
+      img.className = 'card-img skeleton';
+      img.alt = title;
+      const defaultPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='900'%3E%3Crect width='100%25' height='100%25' fill='%23000'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Arial' font-size='34'%3ELoading…%3C/text%3E%3C/svg%3E";
+      if(kind === 'ep'){
+        img.src = EPISODE_POSTER;
+        img.referrerPolicy = 'no-referrer';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onload = function(){ this.classList.remove('skeleton'); };
+        img.onerror = function(){
+          // Try proxy once, then fallback poster
+          const primary = this.dataset.primarySrc || EPISODE_POSTER;
+          const step = Number(this.dataset.fallbackStep || '0');
+          if(step === 0 && primary && primary.startsWith('http')){
+            this.dataset.fallbackStep = '1';
+            this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(primary.replace(/^https?:\/\//,''));
+            return;
+          }
+          this.onerror = null;
+          this.src = FALLBACK_POSTER;
+          this.classList.remove('skeleton');
+        };
+      }else{
+        const primary = fallbackImg || defaultPlaceholder;
+        img.dataset.primarySrc = primary;
+        img.src = primary;
+        img.referrerPolicy = 'no-referrer';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.onload = function(){ this.classList.remove('skeleton'); };
+        img.onerror = function(){
+          // Try proxy once, then fallback poster
+          const primarySrc = this.dataset.primarySrc || '';
+          const step = Number(this.dataset.fallbackStep || '0');
+          if(step === 0 && primarySrc && primarySrc.startsWith('http')){
+            this.dataset.fallbackStep = '1';
+            this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(primarySrc.replace(/^https?:\/\//,''));
+            return;
+          }
+          this.onerror = null;
+          this.src = FALLBACK_POSTER;
+          this.classList.remove('skeleton');
+        };
+      }
+
+      card.appendChild(img);
+
+      const tagEl = document.createElement('div');
+      tagEl.className = 'card-tag';
+      tagEl.textContent = tag;
+      card.appendChild(tagEl);
+
+      const tag2 = document.createElement('div');
+      tag2.className = 'card-tag alt';
+      if(kind === 'movie') tag2.textContent = 'Movie';
+      else if(kind === 'special') tag2.textContent = 'Special';
+      else if(kind === 'ova') tag2.textContent = 'OVA';
+      else if(kind === 'spinoff') tag2.textContent = 'Spin-off';
+      else tag2.textContent = 'TV';
+      card.appendChild(tag2);
+
+      let subText = sub || '';
+      if(originalDub) subText = (subText ? 'Original Dub • ' : 'Original Dub • ') + (subText || `Episode ${id}`);
+
+      const meta = document.createElement('div');
+      meta.className = 'card-meta';
+      meta.innerHTML = `<div class="card-title">${escapeHtml(title)}</div><div class="card-sub">${escapeHtml(subText)}</div>${comingSoon ? '<span class="chip" style="margin-top:8px;display:inline-block;background:rgba(255,180,0,.2);border-color:rgba(255,180,0,.5);color:#ffb400">Coming Soon</span>' : ''}`;
+      card.appendChild(meta);
+
+      card.onclick = () => {
+        if(!state.unlocked){
+          openModal('passModal');
+          if(kind === 'movie') router.go(`/watch/movie/${id}`);
+          else if(kind === 'special') router.go(`/watch/special/${id}`);
+          else if(kind === 'ova') router.go(`/watch/ova/${id}`);
+          else if(kind === 'spinoff') router.go(`/watch/spinoff/${id}`);
+          else router.go(`/watch/ep/${id}`);
+          return;
+        }
+        if(kind === 'movie') router.go(`/watch/movie/${id}`);
+        else if(kind === 'special') router.go(`/watch/special/${id}`);
+        else if(kind === 'ova') router.go(`/watch/ova/${id}`);
+        else if(kind === 'spinoff') router.go(`/watch/spinoff/${id}`);
+        else router.go(`/watch/ep/${id}`);
+      };
+
+      if(kind === 'ep') img.classList.remove('skeleton');
+      else if(posterKey){
+        fetchMovieThumb(posterKey).then(url=>{
+          if(url){ img.classList.remove('skeleton'); img.src = url; img.onerror = function(){ this.onerror=null; this.src = FALLBACK_POSTER; }; }
+          else{ img.classList.remove('skeleton'); if(!img.src || String(img.src).includes('svg')) img.src = FALLBACK_POSTER; }
+        });
+      }else{
+        img.classList.remove('skeleton');
+        if(!img.src || String(img.src).includes('svg')) img.src = FALLBACK_POSTER;
+        img.onerror = function(){ this.onerror=null; this.src = FALLBACK_POSTER; };
+      }
+
+      return card;
+    }
+
+    function escapeHtml(s){
+      return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+    }
+
+
+    function fmtRuntime(v){
+      if(v === null || v === undefined) return '';
+      if(typeof v === 'number') return `${v} min`;
+      const s = String(v).trim();
+      return s;
+    }
+
+
+    /* =========================
+       SEARCH
+       ========================= */
+    function normalizeQuery(q){
+      q = (q||'').toLowerCase().trim();
+      // alias normalization - ALL these should be treated as the SAME series
+      q = q.replaceAll('meitantei conan', 'detective conan');
+      q = q.replaceAll('case closed', 'detective conan');
+      q = q.replaceAll('conan edogawa', 'detective conan');
+      q = q.replaceAll('dc ', 'detective conan ');
+      // if just "conan" alone (not part of another word), treat as detective conan
+      q = q.replace(/\bconan\b/g, 'detective conan');
+      return q;
+    }
+
+    function isProbablyEpisodeQuery(q){
+      // episode 5, ep 5, 5 (small), conan 5
+      const m1 = q.match(/\b(episode|ep)\s*(\d{1,4})\b/);
+      if(m1) return parseInt(m1[2], 10);
+      const m2 = q.match(/\b(\d{1,4})\b/);
+      if(m2 && !q.includes('movie') && !q.includes('film')) return parseInt(m2[1], 10);
+      return null;
+    }
+
+    function isProbablyMovieQuery(q){
+      const m = q.match(/\b(movie|film)\s*(\d{1,2})\b/);
+      if(m) return parseInt(m[2], 10);
+      return null;
+    }
+
+    function isProbablySpecialQuery(q){
+      return q.includes('special') || q.includes('lupin') || q.includes('wedding') || q.includes('kogoro mouri') || q.includes('episode one');
+    }
+
+    function isProbablyOVAQuery(q){
+      return q.includes('ova') || q.includes('magic file') || q.includes('bonus file') || q.includes('kid') || q.includes('yaiba');
+    }
+
+    function isProbablySpinoffQuery(q){
+      return q.includes('spinoff') || q.includes('spin-off') || q.includes('kaito') || q.includes('zero') || q.includes('hanzawa') || q.includes('hanazawa');
+    }
+
+    function runSearch(){
+      const q = document.getElementById('searchInput').value.trim();
+      router.go(`/search?q=${encodeURIComponent(q)}`);
+    }
+
+    
+    function renderSearch(query){
+      setHeroMini(true);
+      showView('view-search');
+      window.scrollTo(0,0);
+
+      const raw = (query || '').trim();
+      const qNorm = normalizeQuery(raw);
+
+      // Sync inputs + subtitle
+      const searchInput = document.getElementById('searchInput');
+      if(searchInput) searchInput.value = raw;
+      const subEl = document.getElementById('searchSub');
+
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML = '';
+
+      // Helper: section headers + "browse everything" layout
+      const addHeader = (label, countText) => {
+        const h = document.createElement('div');
+        h.style.cssText = 'grid-column:1/-1;margin:18px 2px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px';
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.style.background = 'rgba(255,0,255,.12)';
+        chip.style.borderColor = 'rgba(255,0,255,.35)';
+        chip.style.color = 'var(--primary)';
+        chip.textContent = label;
+        left.appendChild(chip);
+        if(countText){
+          const small = document.createElement('span');
+          small.style.cssText = 'color:var(--muted);font-weight:900;font-size:.9rem';
+          small.textContent = countText;
+          left.appendChild(small);
+        }
+        h.appendChild(left);
+        grid.appendChild(h);
+      };
+
+      const addBrowseAll = () => {
+        // TV entry
+        grid.appendChild(makeCard({
+          tag:'TV SERIES',
+          title:'Detective Conan TV Series',
+          sub:'Open the episode selector',
+          kind:'ep',
+          id:1,
+          posterKey:null,
+          fallbackImg: FALLBACK_POSTER,
+          originalDub: false,
+          comingSoon: false
+        }));
+
+        // Movies
+        addHeader('Movies', `${MOVIES.length} movies`);
+        MOVIES.forEach(m => {
+          const year = (m.released || '').slice(0,4);
+          const sub = `${year}${year ? ' • ' : ''}${m.runtime ? (m.runtime + ' min') : ''}`;
+          grid.appendChild(makeCard({
+            tag:'MOVIE',
+            title:`Detective Conan Movie ${m.id} ${m.title}`,
+            sub,
+            kind:'movie',
+            id:m.id,
+            posterKey:m.wiki,
+            fallbackImg: FALLBACK_POSTER,
+            comingSoon: !hasMovieLink(m.id)
+          }));
+        });
+
+        // Specials
+        addHeader('Specials', `${SPECIALS.length} specials`);
+        SPECIALS.forEach(s => {
+          const r = s.released ? String(s.released) : '';
+          const rt = (s.runtime !== undefined && s.runtime !== null) ? (typeof s.runtime === 'number' ? `${s.runtime} min` : String(s.runtime)) : '';
+          const sub = `${r}${r && rt ? ' • ' : ''}${rt}`;
+          grid.appendChild(makeCard({
+            tag:'SPECIAL',
+            title:`Detective Conan Special ${s.id} ${s.title}`,
+            sub,
+            kind:'special',
+            id:s.id,
+            posterKey:null,
+            fallbackImg: s.poster || FALLBACK_POSTER,
+            comingSoon: !s.url
+          }));
+        });
+
+        // OVAs + Magic Files
+        addHeader('OVAs & Magic Files', `${OVAS.length} items`);
+        OVAS.forEach(o => {
+          const r = o.released ? String(o.released) : '';
+          const rt = (o.runtime !== undefined && o.runtime !== null) ? (typeof o.runtime === 'number' ? `${o.runtime} min` : String(o.runtime)) : '';
+          const sub = `${r}${r && rt ? ' • ' : ''}${rt}`;
+          grid.appendChild(makeCard({
+            tag:'OVA',
+            title:`Detective Conan OVA ${o.id} ${o.title}`,
+            sub,
+            kind:'ova',
+            id:o.id,
+            posterKey:null,
+            fallbackImg: o.poster || FALLBACK_POSTER,
+            comingSoon: !o.url
+          }));
+        });
+
+        // Spin-offs
+        addHeader('Spin-offs', `${SPINOFFS.length} spin-offs`);
+        SPINOFFS.forEach(sp => {
+          const r = sp.released ? String(sp.released) : '';
+          const rt = sp.runtime ? String(sp.runtime) : '';
+          const sub = `${r}${r && rt ? ' • ' : ''}${rt}`;
+          grid.appendChild(makeCard({
+            tag:'SPIN-OFF',
+            title:`${sp.title}`,
+            sub,
+            kind:'spinoff',
+            id:sp.id,
+            posterKey:null,
+            fallbackImg: sp.poster || FALLBACK_POSTER,
+            comingSoon: !sp.url
+          }));
+        });
+      };
+
+      // Empty query -> browse everything
+      if(!raw){
+        if(subEl) subEl.textContent = 'Browse everything — or type to filter.';
+        addBrowseAll();
+        return;
+      }
+
+      
+
+      // Series-name shortcut: show main sections (so searching "detective conan" shows everything)
+      const rawLower = raw.toLowerCase().trim();
+      if(['detective conan','case closed','meitantei conan','conan'].includes(rawLower)){
+        if(subEl) subEl.textContent = 'Browse Detective Conan';
+        addBrowseAll();
+        return;
+      }
+
+
+      // Tokenize: match content words (category words like "movie"/"special" are treated as filters)
+      const basic = qNorm.replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
+
+      // Common filler words we don't want to over-weight
+      const STOP = new Set(['the','a','an','of','and','to','in','on','for','with','part','case','vs','off']);
+      const CATEGORY = new Set(['movie','movies','film','films','special','specials','ova','ovas','spinoff','spinoffs','spin','tv','series','episode','episodes','ep']);
+
+      const cleaned = basic.filter(t => t.length >= 1 && !STOP.has(t));
+      const catTokens = cleaned.filter(t => CATEGORY.has(t));
+      const contentTokens = cleaned.filter(t => !CATEGORY.has(t));
+      const isCategoryOnly = contentTokens.length === 0;
+
+      // Scoring helper (higher = better)
+      function scoreText(hay){
+        if(!hay) return 0;
+        const h = String(hay).toLowerCase();
+        let s = 0;
+
+        if(h === qNorm) s += 220;
+        if(qNorm && h.includes(qNorm)) s += 110;
+
+        let contentHits = 0;
+        for(const t of contentTokens){
+          if(!t) continue;
+          if(h.includes(t)){
+            s += 16;
+            contentHits++;
+          }
+        }
+
+        // If they typed BOTH category + content words (e.g. "special black"), require a content hit.
+        if(!isCategoryOnly && contentHits === 0) return 0;
+
+        let catHits = 0;
+        for(const t of catTokens){
+          if(h.includes(t)){
+            s += 6;
+            catHits++;
+          }
+        }
+
+        // Bonus if all content tokens match
+        if(contentHits === contentTokens.length && contentTokens.length > 1) s += 40;
+        s += contentHits + catHits; // tie-break
+        return s;
+      }
+
+      const seen = new Set();
+      const results = [];
+
+      function push(kind, id, score, meta){
+        const key = `${kind}:${id}`;
+        if(seen.has(key)) return;
+        seen.add(key);
+        results.push({kind, id, score, meta});
+      }
+
+      // Numeric shortcuts (movie # / episode #)
+      const movNum = isProbablyMovieQuery(qNorm);
+      if(movNum){
+        const m = MOVIES.find(x => x.id === movNum);
+        if(m) push('movie', m.id, 1000, m);
+      }
+      const epNum = isProbablyEpisodeQuery(qNorm);
+      if(epNum && epNum >= 1){
+        const ep = Math.min(Math.max(epNum, 1), EP_MAX);
+        push('ep', ep, 950, { title: (EP_TITLES_DCW[ep] || cache.epTitles[ep] || '') });
+      }
+
+      // Movies
+      MOVIES.forEach(m => {
+        const s = scoreText(`${m.title} movie film ${m.id}`);
+        if(s > 0) push('movie', m.id, s, m);
+      });
+
+      // Specials
+      SPECIALS.forEach(sp => {
+        const s = scoreText(`${sp.title} special tv ${sp.id}`);
+        if(s > 0) push('special', sp.id, s, sp);
+      });
+
+      // OVAs
+      OVAS.forEach(o => {
+        const s = scoreText(`${o.title} ${(o.tag||'')} ova magic file bonus file ${o.id}`);
+        if(s > 0) push('ova', o.id, s, o);
+      });
+
+      // Spin-offs
+      SPINOFFS.forEach(s0 => {
+        const s = scoreText(`${s0.title} spinoff spin-off spin off ${s0.id}`);
+        if(s > 0) push('spinoff', s0.id, s, s0);
+      });
+
+      // Episode title matches (only where we actually have a title)
+      for(let i=1; i<=EP_MAX; i++){
+        const title = EP_TITLES_DCW[i] || cache.epTitles[i] || '';
+        if(!title) continue;
+        const s = scoreText(`episode ep ${i} ${title}`);
+        if(s > 0) push('ep', i, s, { title });
+      }
+
+      // TV shortcut if they mention the series name
+      if(qNorm.includes('detective conan') || qNorm.includes('tv') || qNorm.includes('series')){
+        push('ep', 1, 120, { tvShortcut:true });
+      }
+
+      if(results.length === 0){
+        if(subEl) subEl.textContent = `No results for “${raw}”`;
+        const empty = document.createElement('div');
+        empty.style.color = 'var(--muted)';
+        empty.style.fontWeight = '900';
+        empty.style.gridColumn = '1/-1';
+        empty.style.padding = '40px 20px';
+        empty.style.textAlign = 'center';
+        empty.innerHTML = '<div style="font-size:1.2rem;margin-bottom:10px">🔍 No results found</div><div>Try: <b>movie 1</b>, <b>episode 25</b>, <b>special</b>, <b>ova</b>, <b>lupin</b>, <b>kaito</b></div>';
+        grid.appendChild(empty);
+        return;
+      }
+
+      const kindPriority = { ep: 5, movie: 4, special: 3, ova: 2, spinoff: 1 };
+      results.sort((a,b) => {
+        if(b.score !== a.score) return b.score - a.score;
+        const kp = (kindPriority[b.kind]||0) - (kindPriority[a.kind]||0);
+        if(kp !== 0) return kp;
+        return a.id - b.id;
+      });
+
+      const LIMIT = 80;
+      const shown = results.slice(0, LIMIT);
+
+      if(subEl){
+        subEl.textContent = `Showing ${shown.length}${results.length>LIMIT ? '+' : ''} result${shown.length===1?'':'s'} for “${raw}”`;
+      }
+
+      shown.forEach(r => {
+        if(r.kind === 'movie'){
+          const m = r.meta;
+          grid.appendChild(makeCard({
+            tag:`MOVIE ${m.id}`,
+            title:m.title,
+            sub:`Released ${m.released} • ${fmtRuntime(m.runtime)}`,
+            kind:'movie',
+            id:m.id,
+            posterKey:m.poster ? null : m.wiki,
+            fallbackImg:m.poster || FALLBACK_POSTER,
+            comingSoon: !hasMovieLink(m.id)
+          }));
+        }else if(r.kind === 'special'){
+          const s = r.meta;
+          grid.appendChild(makeCard({
+            tag:`SPECIAL ${s.id}`,
+            title:s.title,
+            sub:`Released ${s.released} • ${fmtRuntime(s.runtime)}`,
+            kind:'special',
+            id:s.id,
+            posterKey:null,
+            fallbackImg: s.poster || FALLBACK_POSTER,
+            comingSoon: !s.url
+          }));
+        }else if(r.kind === 'ova'){
+          const o = r.meta;
+          grid.appendChild(makeCard({
+            tag:(o.tag || `OVA ${o.id}`),
+            title:o.title,
+            sub:`Released ${o.released} • ${fmtRuntime(o.runtime)}`,
+            kind:'ova',
+            id:o.id,
+            posterKey:null,
+            fallbackImg: o.poster || FALLBACK_POSTER,
+            comingSoon: !o.url
+          }));
+        }else if(r.kind === 'spinoff'){
+          const s = r.meta;
+          grid.appendChild(makeCard({
+            tag:`SPIN-OFF ${s.id}`,
+            title:s.title,
+            sub:`Released ${s.released} • ${s.runtime}`,
+            kind:'spinoff',
+            id:s.id,
+            posterKey:null,
+            fallbackImg: s.poster || FALLBACK_POSTER,
+            comingSoon: !s.url
+          }));
+        }else if(r.kind === 'ep'){
+          const ep = r.id;
+          grid.appendChild(makeCard({
+            tag:`EP ${ep}`,
+            title:formatEpTitle(ep),
+            sub:`Detective Conan • Episode ${ep}`,
+            kind:'ep',
+            id:ep,
+            posterKey:null,
+            fallbackImg: FALLBACK_POSTER,
+            originalDub: true,
+            comingSoon: !hasEpisodeLink(ep)
+          }));
+        }
+      });
+
+      if(results.length > LIMIT){
+        const more = document.createElement('div');
+        more.style.color = 'var(--muted)';
+        more.style.fontWeight = '900';
+        more.style.gridColumn = '1/-1';
+        more.style.padding = '12px 6px 0';
+        more.style.textAlign = 'center';
+        more.textContent = `Showing top ${LIMIT} results. Refine your search to narrow it down.`;
+        grid.appendChild(more);
+      }
+    }
+
+
+    /* =========================
+       WATCH / PLAYER
+       ========================= */
+    function setComingSoonOverlay(show){
+      const el = document.getElementById('comingSoonOverlay');
+      if(!el) return;
+      el.classList.toggle('hidden', !show);
+      const iframe = document.getElementById('mainPlayer');
+      if(show && iframe) iframe.src = '';
+    }
+
+    
+    function changeVersion(v){
+      state.mode = v;
+
+      if(state.watchType === 'ep'){
+        // Enforce availability: remastered only up to episode 723
+        if(state.ep > 723){
+          state.mode = 'original';
+          const verSel = document.getElementById('versionSel');
+          if(verSel) verSel.value = 'original';
+        }
+        loadEpisode(state.ep);
+        return;
+      }
+
+      if(state.watchType === 'movie'){
+        loadMovieSource();
+        return;
+      }
+    }
+
+    function renderSources(sources){
+      const btns = document.getElementById('sourceBtns');
+      btns.innerHTML = '';
+      sources.forEach(s=>{
+        const b = document.createElement('button');
+        const isActive = state.type === s.t;
+        b.className = `btn ${isActive ? 'active' : 'ghost'} ${s.disabled ? 'disabled' : ''}`;
+        b.textContent = s.l;
+        if(!s.disabled){
+          b.onclick = () => { state.type = s.t; loadSource(); };
+        }else{
+          b.title = 'Not available for this episode';
+        }
+        btns.appendChild(b);
+      });
+    }
+
+
+    function showWatchSidebar(which){
+      const epSb = document.getElementById('epSidebar');
+      const infoSb = document.getElementById('infoSidebar');
+      if(!epSb || !infoSb) return;
+      if(which === 'ep'){
+        epSb.classList.remove('hidden');
+        infoSb.classList.add('hidden');
+      }else{
+        epSb.classList.add('hidden');
+        infoSb.classList.remove('hidden');
+      }
+    }
+
+    function setInfoSidebar({head, poster, title, meta, desc, wikiTitle}){
+      const headEl = document.getElementById('infoHeadTitle');
+      const body = document.getElementById('infoBody');
+      if(headEl) headEl.textContent = head || 'INFO';
+      if(!body) return;
+
+      body.innerHTML = '';
+
+      const img = document.createElement('img');
+      img.className = 'info-poster';
+      img.alt = title || '';
+      const primary = poster || FALLBACK_POSTER;
+      img.dataset.primarySrc = primary;
+      img.src = primary;
+      img.referrerPolicy = 'no-referrer';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.onerror = function(){
+        const p = this.dataset.primarySrc || '';
+        const step = Number(this.dataset.fallbackStep || '0');
+        if(step === 0 && p && p.startsWith('http')){
+          this.dataset.fallbackStep = '1';
+          this.src = 'https://wsrv.nl/?url=' + encodeURIComponent(p.replace(/^https?:\/\//,''));
+          return;
+        }
+        this.onerror = null;
+        this.src = FALLBACK_POSTER;
+      };
+      body.appendChild(img);
+
+      const t = document.createElement('div');
+      t.className = 'info-title';
+      t.textContent = title || '';
+      body.appendChild(t);
+
+      const m = document.createElement('div');
+      m.className = 'info-meta';
+      m.textContent = meta || '';
+      body.appendChild(m);
+
+      const d = document.createElement('div');
+      d.className = 'info-desc';
+      d.textContent = desc || 'Description coming soon.';
+      body.appendChild(d);
+
+      if(wikiTitle){
+        const links = document.createElement('div');
+        links.className = 'info-links';
+        const a = document.createElement('a');
+        a.className = 'btn ghost';
+        a.textContent = 'Wikipedia';
+        a.href = 'https://en.wikipedia.org/wiki/' + wikiTitle;
+        a.target = '_blank';
+        a.rel = 'noreferrer';
+        links.appendChild(a);
+        body.appendChild(links);
+      }
+    }
+
+    async function setInfoSidebarFromWiki({head, title, meta, poster, wikiTitle}){
+      setInfoSidebar({head, title, meta, poster: poster || cache.movieThumbs[wikiTitle] || FALLBACK_POSTER, wikiTitle, desc:'Loading description…'});
+      if(!wikiTitle) return;
+
+      // Poster + Summary (cached)
+      const [thumb, summary] = await Promise.all([
+        poster ? Promise.resolve(poster) : fetchMovieThumb(wikiTitle),
+        fetchWikiSummary(wikiTitle)
+      ]);
+      const finalPoster = poster || thumb || FALLBACK_POSTER;
+      setInfoSidebar({head, title, meta, poster: finalPoster, wikiTitle, desc: summary || 'No description found.'});
+    }
+
+
+    
+    function openWatchMovie(id){
+      state.watchType = 'movie';
+      state.movieId = id;
+
+      setHeroMini(true);
+      showView('view-watch');
+      showWatchSidebar('info');
+      document.getElementById('versionSel').classList.remove('hidden');
+
+      const m = MOVIES.find(x=>x.id===id) || MOVIES[0];
+      document.getElementById('nowPlayingTitle').textContent = `Movie ${m.id} • ${m.title}`;
+      document.getElementById('watchNotes').textContent = "";
+
+      const verSel = document.getElementById('versionSel');
+      if(verSel) verSel.value = state.mode;
+
+      setInfoSidebarFromWiki({
+        head: `MOVIE ${m.id}`,
+        title: `Detective Conan Movie ${m.id}: ${m.title}`,
+        meta: `${m.released} • ${fmtRuntime(m.runtime)}`,
+        poster: m.poster || '',
+        wikiTitle: m.wiki
+      });
+
+      loadMovieSource();
+    }
+
+
+    
+    function openWatchSpecial(id){
+      state.watchType = 'special';
+      state.specialId = id;
+
+      setHeroMini(true);
+      showView('view-watch');
+      showWatchSidebar('info');
+      document.getElementById('versionSel').classList.add('hidden');
+
+      const s = SPECIALS.find(x=>x.id===id) || SPECIALS[0];
+      document.getElementById('nowPlayingTitle').textContent = `Special ${s.id} • ${s.title}`;
+      document.getElementById('nowPlayingMeta').textContent = `Released ${s.released} • ${fmtRuntime(s.runtime)}`;
+      document.getElementById('watchNotes').textContent =
+        s.url ? "If the video provider blocks embeds, try another browser or an ad-blocker." :
+                "Coming Soon — This special will be added with a video link.";
+
+      setInfoSidebar({
+        head: `SPECIAL ${s.id}`,
+        title: s.title,
+        meta: `Released ${s.released} • ${fmtRuntime(s.runtime)}`,
+        poster: s.poster || FALLBACK_POSTER,
+        desc: "Special entry."
+      });
+
+      renderSources([]);
+      if(!state.unlocked){ openModal('passModal'); return; }
+
+      if(!s.url){
+        setComingSoonOverlay(true);
+        document.getElementById('mainPlayer').src = '';
+        openModal('noLinkModal');
+      }else{
+        setComingSoonOverlay(false);
+        document.getElementById('mainPlayer').src = s.url;
+      }
+    }
+
+
+    
+    function openWatchOVA(id){
+      state.watchType = 'ova';
+      state.ovaId = id;
+
+      setHeroMini(true);
+      showView('view-watch');
+      showWatchSidebar('info');
+      document.getElementById('versionSel').classList.add('hidden');
+
+      const o = OVAS.find(x=>x.id===id) || OVAS[0];
+      const ovaLabel = o.tag ? o.tag : `OVA ${o.id}`;
+      document.getElementById('nowPlayingTitle').textContent = `${ovaLabel} • ${o.title}`;
+      document.getElementById('nowPlayingMeta').textContent = `Released ${o.released} • ${fmtRuntime(o.runtime)}`;
+      document.getElementById('watchNotes').textContent =
+        o.url ? "If the video provider blocks embeds, try another browser or an ad-blocker." :
+                "Coming Soon — This OVA will be added with a video link.";
+
+      setInfoSidebar({
+        head: ovaLabel,
+        title: o.title,
+        meta: `Released ${o.released} • ${fmtRuntime(o.runtime)}`,
+        poster: o.poster || FALLBACK_POSTER,
+        desc: "OVA / Magic File entry."
+      });
+
+      renderSources([]);
+      if(!state.unlocked){ openModal('passModal'); return; }
+
+      if(!o.url){
+        setComingSoonOverlay(true);
+      }else{
+        setComingSoonOverlay(false);
+        document.getElementById('mainPlayer').src = o.url;
+      }
+    }
+
+
+    
+    function openWatchSpinoff(id){
+      state.watchType = 'spinoff';
+      state.spinoffId = id;
+
+      setHeroMini(true);
+      showView('view-watch');
+      showWatchSidebar('info');
+      document.getElementById('versionSel').classList.add('hidden');
+
+      const s = SPINOFFS.find(x=>x.id===id) || SPINOFFS[0];
+      document.getElementById('nowPlayingTitle').textContent = `Spin-off ${s.id} • ${s.title}`;
+      document.getElementById('nowPlayingMeta').textContent = `Released ${s.released} • ${s.runtime}`;
+      document.getElementById('watchNotes').textContent =
+        s.url ? "If the video provider blocks embeds, try another browser or an ad-blocker." :
+                "Coming Soon — This spin-off will be added with a video link.";
+
+      setInfoSidebar({
+        head: `SPIN-OFF ${s.id}`,
+        title: s.title,
+        meta: `Released ${s.released} • ${s.runtime}`,
+        poster: s.poster || FALLBACK_POSTER,
+        desc: "Spin-off entry."
+      });
+
+      renderSources([]);
+      if(!state.unlocked){ openModal('passModal'); return; }
+
+      if(!s.url){
+        setComingSoonOverlay(true);
+      }else{
+        setComingSoonOverlay(false);
+        document.getElementById('mainPlayer').src = s.url;
+      }
+    }
+
+
+    function openWatchEpisode(ep){
+      state.watchType = 'ep';
+      state.ep = ep;
+
+      // Apply default watch mode each time you open an episode
+      state.type = localStorage.getItem('pref') || state.type;
+
+      setHeroMini(true);
+      showView('view-watch');
+      showWatchSidebar('ep');
+      document.getElementById('versionSel').classList.remove('hidden');
+
+      // Build episode jump select
+      const jump = document.getElementById('epJump');
+      if(!jump.options.length){
+        jump.innerHTML = '';
+        for(let i=1; i<=EP_MAX; i++){
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = formatEpTitle(i);
+          jump.appendChild(opt);
+        }
+      }
+      jump.value = String(ep);
+
+      renderEpisodeList();
+      loadEpisode(ep);
+    }
+
+    function renderEpisodeList(){
+      const filter = (document.getElementById('epFilter').value || '').toLowerCase().trim();
+      const list = document.getElementById('epList');
+      list.innerHTML = '';
+
+      const useGrid = (state.epSelectorMode === 'grid100' && !filter);
+
+      if(useGrid){
+        const grid = document.createElement('div');
+        grid.className = 'ep-mini-grid';
+
+        const hi = Math.min(100, EP_MAX);
+        for(let i=1; i<=hi; i++){
+          const title = EP_TITLES_DCW[i] || cache.epTitles[i] || '';
+          const btn = document.createElement('button');
+          btn.className = 'ep-mini-btn' + (state.ep === i ? ' active' : '');
+          btn.textContent = String(i);
+          btn.title = title ? `Episode ${i}: ${title}` : `Episode ${i}`;
+          btn.onclick = () => router.go(`/watch/ep/${i}`);
+          grid.appendChild(btn);
+        }
+        list.appendChild(grid);
+      }else{
+        for(let i=1; i<=EP_MAX; i++){
+          const title = EP_TITLES_DCW[i] || cache.epTitles[i] || '';
+          const label = `episode ${i} ep ${i} ${title}`.toLowerCase();
+
+          if(filter && !label.includes(filter)) continue;
+
+          const row = document.createElement('div');
+          row.className = `ep-item ${state.ep === i ? 'active' : ''}`;
+          row.onclick = () => router.go(`/watch/ep/${i}`);
+
+          row.innerHTML = `
+            <div class="ep-left">
+              <div class="ep-num">${i}</div>
+              <div>
+                <div class="ep-title">${escapeHtml(title || `Episode ${i}`)}</div>
+                <div class="ep-sub">${escapeHtml(title ? `Episode ${i}` : 'Title loading…')}</div>
+              </div>
+            </div>
+            <div style="font-weight:1000;opacity:.75">${state.ep === i ? '▶' : ''}</div>
+          `;
+          list.appendChild(row);
+        }
+      }
+
+      // Keep jump in sync with formatted titles (when titles load)
+      const jump = document.getElementById('epJump');
+      if(jump && jump.options.length){
+        for(let i=0; i<jump.options.length; i++){
+          const n = i+1;
+          jump.options[i].textContent = formatEpTitle(n);
+        }
+        jump.value = String(state.ep);
+      }
+    }
+
+    function loadEpisode(n){
+      state.ep = n;
+
+      // Remastered is only supported up to Episode 723 in this build
+      if(n > 723) state.mode = 'original';
+
+      const verSel = document.getElementById('versionSel');
+      if(verSel){
+        verSel.value = state.mode;
+        verSel.classList.toggle('hidden', n > 723);
+      }
+
+      document.getElementById('nowPlayingTitle').textContent = formatEpTitle(n);
+      document.getElementById('nowPlayingMeta').textContent = `Episode ${n} • ${state.mode === 'original' ? 'Original' : 'Remastered'}`;
+
+      // Episode selector highlight
+      qsa('.ep-item').forEach(el=>{
+        const num = parseInt(el.querySelector('.ep-num')?.textContent || '0', 10);
+        el.classList.toggle('active', num === n);
+      });
+
+      loadSource();
+    }
+
+    function loadSource(){
+      if(state.watchType !== 'ep') return;
+
+      const ep = state.ep;
+      const notes = document.getElementById('watchNotes');
+      const verSel = document.getElementById('versionSel');
+
+      // Enforce availability: remastered only up to Episode 723
+      if(ep > 723 && state.mode !== 'original'){
+        state.mode = 'original';
+        if(verSel) verSel.value = 'original';
+      }
+      if(verSel) verSel.classList.toggle('hidden', ep > 723);
+
+      // Build source buttons (labels only; actual availability is based on your saved links)
+      let sources = [];
+      if(state.mode === 'original'){
+        if(ep <= 130) sources.push({ l:'Original Dub', t:'dub' });
+        sources.push({ l:'Original Hard Sub', t:'hard' });
+        if(ep > 723) sources.push({ l:'Original Soft Sub', t:'soft' });
+      }else{
+        sources = [
+          { l:'Remastered Hard Sub', t:'hard' },
+          { l:'Remastered Soft Sub', t:'soft' },
+          { l:'Remastered Dub', t:'dub' }
+        ];
+      }
+
+      const allowed = new Set(sources.map(s => s.t));
+      if(!allowed.has(state.type)) state.type = sources[0].t;
+
+      renderSources(sources);
+
+      if(!state.unlocked){
+        openModal('passModal');
+        return;
+      }
+
+      const entry = EP_DB[ep] || {};
+      const bucket = entry[state.mode] || {};
+      let url = "";
+
+      if(state.type === 'dub'){
+        if(state.mode === 'original'){
+          // Uses YOUR pasted Original Dub links first (USER_ORIGINAL_DUB_EP), then falls back to any saved EP_DB links.
+          url = USER_ORIGINAL_DUB_EP[ep] || bucket.dub || "";
+        }else{
+          url = bucket.dub || "";
+        }
+      }else if(state.type === 'hard'){
+        if(state.mode === 'remastered' && ENCRYPTED_REMASTERED_HARD[ep]){
+          // Decrypt the remastered hard sub URL
+          url = decryptUrl(ENCRYPTED_REMASTERED_HARD[ep]);
+        }else{
+          url = bucket.hard || "";
+        }
+      }else if(state.type === 'soft'){
+        url = bucket.soft || "";
+      }
+
+      if(url){
+        notes.textContent = "Using your saved embed link.";
+        setComingSoonOverlay(false);
+        document.getElementById('mainPlayer').src = url;
+      }else{
+        notes.textContent = `Coming Soon — Add your ${state.mode} ${state.type} embed link for Episode ${ep}.`;
+        setComingSoonOverlay(true);
+        document.getElementById('mainPlayer').src = "";
+      }
+    }
+
+
+    function loadMovieSource(){
+      if(state.watchType !== 'movie') return;
+
+      const id = state.movieId;
+      const m = MOVIES.find(x=>x.id===id) || MOVIES[0];
+      const notes = document.getElementById('watchNotes');
+
+      // Version selector is always visible for movies
+      const verSel = document.getElementById('versionSel');
+      if(verSel){
+        verSel.classList.remove('hidden');
+        verSel.value = state.mode;
+      }
+
+      document.getElementById('nowPlayingMeta').textContent =
+        `${m.released} • ${fmtRuntime(m.runtime)} • ${state.mode === 'original' ? 'Original' : 'Remastered'}`;
+
+      const entry = MOVIE_DB[id] || {};
+      const bucket = entry[state.mode] || {};
+
+      let sources = [];
+      if(state.mode === 'original'){
+        sources = [
+          { l:'Original Hard Sub', t:'hard', disabled: !bucket.hard },
+          { l:'Original Dub', t:'dub', disabled: !bucket.dub }
+        ];
+      }else{
+        // NOTE: Movies have no Remastered Dub.
+        sources = [
+          { l:'Remastered Hard Sub', t:'hard', disabled: !bucket.hard },
+          { l:'Remastered Soft Sub', t:'soft', disabled: !bucket.soft }
+        ];
+      }
+
+      // Pick an available source
+      const stillValid = sources.find(s => s.t === state.type && !s.disabled);
+      if(!stillValid){
+        const firstAvail = sources.find(s => !s.disabled);
+        state.type = firstAvail ? firstAvail.t : sources[0].t;
+      }
+
+      renderSources(sources);
+
+      if(!state.unlocked){
+        openModal('passModal');
+        return;
+      }
+
+      let url = '';
+      if(state.type === 'dub') url = bucket.dub || '';
+      else if(state.type === 'hard') url = bucket.hard || '';
+      else if(state.type === 'soft') url = bucket.soft || '';
+
+      if(url){
+        notes.textContent = "Using your saved embed link.";
+        setComingSoonOverlay(false);
+        document.getElementById('mainPlayer').src = url;
+      }else{
+        notes.textContent = `Coming Soon — Add a ${state.mode} ${state.type} link for Movie ${m.id}.`;
+        setComingSoonOverlay(true);
+        document.getElementById('mainPlayer').src = "";
+      }
+    }
+
+
+    /* =========================
+       ROUTE RENDER
+       ========================= */
+    function renderRoute(){
+      const {path, query} = router.parse();
+
+      // Keep "hero search" working
+      const mainSearch = document.getElementById('mainSearch');
+      if(mainSearch){
+        mainSearch.onkeydown = (e) => {
+          if(e.key === 'Enter'){
+            const q = mainSearch.value.trim();
+            router.go(`/search?q=${encodeURIComponent(q)}`);
+          }
+        };
+      }
+
+      // Default
+      if(path === '/' || path === ''){
+        state.kind = 'home';
+        renderHome();
+        return;
+      }
+
+      if(path.startsWith('/search')){
+        state.kind = 'search';
+        renderSearch(query.q || '');
+        return;
+      }
+
+      // /watch/ep/#
+      const epMatch = path.match(/^\/watch\/ep\/(\d+)/);
+      if(epMatch){
+        const ep = Math.min(Math.max(parseInt(epMatch[1], 10), 1), EP_MAX);
+        openWatchEpisode(ep);
+        return;
+      }
+
+      // /watch/movie/#
+      const movMatch = path.match(/^\/watch\/movie\/(\d+)/);
+      if(movMatch){
+        const id = Math.min(Math.max(parseInt(movMatch[1], 10), 1), MOVIES.length);
+        openWatchMovie(id);
+        return;
+      }
+
+      // /watch/special/#
+      const specMatch = path.match(/^\/watch\/special\/(\d+)/);
+      if(specMatch){
+        const id = Math.min(Math.max(parseInt(specMatch[1], 10), 1), SPECIALS.length);
+        openWatchSpecial(id);
+        return;
+      }
+
+      // /watch/ova/#
+      const ovaMatch = path.match(/^\/watch\/ova\/(\d+)/);
+      if(ovaMatch){
+        const id = Math.min(Math.max(parseInt(ovaMatch[1], 10), 1), OVAS.length);
+        openWatchOVA(id);
+        return;
+      }
+
+      // /watch/spinoff/#
+      const spinMatch = path.match(/^\/watch\/spinoff\/(\d+)/);
+      if(spinMatch){
+        const id = Math.min(Math.max(parseInt(spinMatch[1], 10), 1), SPINOFFS.length);
+        openWatchSpinoff(id);
+        return;
+      }
+
+      // Unknown route -> home
+      router.go('/');
+    }
+
+    /* =========================
+       INIT
+       ========================= */
+    (function init(){
+      // theme + pref
+      setTheme(localStorage.getItem('theme') || 'midnight');
+      document.getElementById('prefSel').value = state.type;
+      document.getElementById('glowRange').value = String(state.glow);
+      setGlow(state.glow);
+
+      // Episode selector view + focus glow
+      const epMode = document.getElementById('epSelMode');
+      if(epMode) epMode.value = state.epSelectorMode;
+      applyTheaterGlow();
+
+      // Exit focus mode with ESC
+      window.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape' && state.theater) toggleTheater(false, true);
+      });
+
+      // Search bar behavior
+      document.getElementById('mainSearch').addEventListener('input', (e)=>{
+        const v = e.target.value;
+        if(v.trim().length === 0) return;
+        // do nothing while typing; enter triggers search
+      });
+
+      // search input in search page
+      const si = document.getElementById('searchInput');
+      if(si){
+        si.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') runSearch(); });
+
+        // Live filtering (so non-matching cards disappear instantly as you type)
+        let _srchTimer = null;
+        si.addEventListener('input', ()=>{
+          clearTimeout(_srchTimer);
+          _srchTimer = setTimeout(()=>{
+            // live render without changing the URL
+            renderSearch(si.value);
+          }, 80);
+        });
+      }
+// Load episode titles + show status
+      setDataStatus('Loading episode titles…');
+      fetchEpisodeTitles1to130().then(()=>{
+        setDataStatus('Ready • Titles loaded');
+        renderEpisodeList();
+        // rerender home cards titles
+        if((location.hash||'#/') === '#/' || (location.hash||'') === ''){
+          renderHome();
+        }
+      }).catch(()=> setDataStatus('Ready'));
+
+      // Pre-warm posters for the first few movies
+      MOVIES.slice(0, 6).forEach(m => fetchMovieThumb(m.wiki));
+
+      // initial route
+      if(!location.hash) location.hash = '#/';
+      renderRoute();
+
+      toast('Ready.');
+    })();
+  </script>
+</body>
+</html>
